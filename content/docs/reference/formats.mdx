@@ -1,0 +1,49 @@
+---
+title: Supported formats
+description: Every file type FReader can read, and what it reads out of each one.
+---
+
+FReader parses each format directly. Nothing is converted, and no metadata is
+looked up from a remote service.
+
+## Books and documents
+
+| Format | Reading | Metadata read from the file |
+| --- | --- | --- |
+| **EPUB** | Paginated or scrolled, two-page spreads, themes and fonts, in-book search | Title, author, language, series, cover, spine order, table of contents (NCX and navigation document) |
+| **MOBI** | Same reader as EPUB | Title, author, cover image, chapter breakdown |
+| **PDF** | Dedicated document viewer with a continuous page stack and zoom | Title, page count, cover page, embedded text |
+
+## Comics
+
+| Format | Reading | Metadata read from the file |
+| --- | --- | --- |
+| **CBZ** | Paginated or vertical scroll, double-page spreads, right-to-left, thumbnails | `ComicInfo.xml` — title, series, issue number, volume, summary, year, writer, and page types (cover, story, back cover) |
+
+Pages inside a comic are sorted in natural order (`page2` before `page10`), and
+bookkeeping files such as `__MACOSX` entries, `.DS_Store`, and dot-files are
+skipped. With no `ComicInfo.xml`, FReader falls back to generated chapters.
+
+## Audiobooks
+
+| Format | Metadata read from the file |
+| --- | --- |
+| **MP3** | ID3v2 tags, embedded cover art, chapter frames, exact duration for both CBR and VBR files |
+| **M4A / M4B** | MP4 metadata atoms, cover art, Nero and QuickTime chapters, duration |
+| **FLAC** | STREAMINFO, Vorbis comments, embedded picture |
+| **WAV** | RIFF chunks |
+| **OGG / Opus** | Vorbis comments and Opus page headers |
+
+A file is indexed by its duration without decoding the audio, so large audiobooks
+scan quickly.
+
+## Not supported yet
+
+- **CBR** (RAR-based comics) — no parser yet. Convert to CBZ, or see
+  [Status](/docs/status) for what is planned.
+- **AZW3 / KFX** — no parser. EPUB and MOBI are supported.
+
+<Callout type="warn" title="One file per entry">
+A multi-file audiobook is indexed as one entry per file — there is no
+folder-level merging yet. Chapters inside a single file are detected normally.
+</Callout>

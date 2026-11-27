@@ -1,0 +1,47 @@
+---
+title: Getting files in
+description: Import files into FReader, or index a folder where it already lives.
+---
+
+FReader keeps its library on your device. There is no account, and nothing is
+uploaded — the only network traffic comes from sources you open yourself, such
+as [MangaDex](/docs/sources/mangadex).
+
+There are two ways to add books, and they behave differently on purpose:
+
+<Cards>
+  <Card title="Import Files" description="Copy a file into FReader's own storage, so the entry survives the original moving." />
+  <Card title="Watch Folder" description="Index a folder where it lives. Rescan to pick up new files." />
+</Cards>
+
+## Import Files
+
+Importing copies the file into FReader-managed storage before it is parsed and
+indexed, so an imported entry keeps working even if you delete or move the
+original. This is why importing takes a moment longer than watching a folder.
+
+During the import the file is parsed for real — page counts, duration, covers —
+so an entry is only created once the copy is confirmed readable.
+
+## Watch Folder
+
+A watched folder keeps a link to the folder you chose. The files are never
+copied, and the folder stays yours — FReader only reads it.
+
+**Rescanning** diffs the folder against the database: new files are added,
+entries whose files disappeared are removed, and everything in between is left
+alone. Rescanning from the library settings re-indexes in place.
+
+<Callout type="info" title="Rescanning keeps your place">
+A rescan never touches reading progress. Existing entries keep their current
+page, bookmarks, and finished flag; entry identity is derived from the file
+path, so unchanged files stay the same entry.
+</Callout>
+
+## Covers
+
+Cover images are extracted from inside the files themselves — the first page of
+a comic, the cover in an EPUB, the artwork embedded in audio tags, the first
+page of a PDF. When a cover is extracted it is saved with the entry, so the
+library loads without re-reading every file. A format-specific placeholder is
+shown until real artwork is available.

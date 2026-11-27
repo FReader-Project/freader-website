@@ -1,0 +1,11 @@
+{
+	"title": "FReader Docs",
+	"pages": [
+		"index",
+		"getting-started",
+		"reading",
+		"sources",
+		"reference",
+		"status"
+	]
+}

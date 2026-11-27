@@ -1,0 +1,24 @@
+---
+title: Status
+description: Platform availability, what is not built yet, and known limitations.
+---
+
+FReader is in active development and there are no stable releases yet. This page
+tracks what actually works today, so nothing here is aspirational.
+
+## Platforms
+
+| Platform | State | Notes |
+| --- | --- | --- |
+| **Windows** | Desktop build in progress | Tauri app with native window chrome, ⌘K search, and opt-in Discord rich presence. |
+| **macOS** | Desktop build in progress | Shares the same desktop app. Not yet built or tested on this platform. |
+| **Android** | App under development | Development builds only. Background audio, lock-screen controls, native PDF rendering, and System Access Framework folder access are wired up. |
+| **iOS** | Planned | Built from the same React Native app, but not started. Making iOS work will require a build environment with Xcode. |
+
+## Not built yet
+
+- **Sync.** Libraries are local to each install. There is no account and no
+  cross-device sync; the engine for it is still a work in progress. Keep backups
+  of your managed library folder if you import files.
+- **CBR.** RAR-based comics are not supported, no parser yet.
+- **Notes and highlights.** Bookmarks work; free-form annotations do not.

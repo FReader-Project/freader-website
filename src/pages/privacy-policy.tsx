@@ -1,0 +1,109 @@
+import { LegalPage, LegalSection } from "../components/legal-page";
+
+export default function PrivacyPolicy() {
+	return (
+		<>
+			<title>Privacy Policy | FReader</title>
+			<meta
+				name="description"
+				content="How FReader handles information in its apps and on the FReader website."
+			/>
+			<meta property="og:title" content="Privacy Policy | FReader" />
+			<meta
+				property="og:description"
+				content="A plain-language overview of information handled by FReader."
+			/>
+
+			<LegalPage
+				title="Privacy Policy"
+				introduction="FReader is designed to keep your reading library on your device. This page explains what the apps store locally, what is sent when you choose online features, and what happens when you visit this website."
+			>
+				<LegalSection title="The FReader apps">
+					<p>
+						FReader does not currently require an account and does not provide cloud
+						sync. The developer does not receive your library through normal use of
+						the app.
+					</p>
+					<p>
+						The app stores library details and app data on your device. This can
+						include file names and paths, book and series details, covers, collections,
+						bookmarks, reading progress, and preferences. Files you import are copied
+						into FReader-managed storage. Watched folders remain in the location you
+						selected; FReader indexes them without copying the originals.
+					</p>
+				</LegalSection>
+
+				<LegalSection title="Online sources and services">
+					<p>
+						If you search, browse, or download through an online source, your device
+						connects to that source. Depending on the feature, the request may include
+						a search term, content identifier, or download request. The source and your
+						network provider may also receive technical connection information such as
+						your IP address. Sources such as MangaDex, Project Gutenberg, AniList, and
+						MangaUpdates operate independently and have their own privacy practices.
+					</p>
+					<p>
+						The desktop app has optional Discord Rich Presence. It is off by default.
+						If you enable it, FReader sends the current book or audio title and reading
+						or playback status to the Discord app so Discord can show your activity.
+						Discord handles that information under its own terms and privacy policy.
+						You can turn the feature off in FReader settings.
+					</p>
+				</LegalSection>
+
+				<LegalSection title="The FReader website">
+					<p>
+						This website provides project information and documentation; it does not
+						host your reading library. The website currently loads fonts from Google
+						Fonts and a profile image from GitHub. Your browser contacts those
+						services to retrieve those resources, and they may receive technical
+						connection information.
+					</p>
+					<p>
+						The website's hosting provider may process request information, such as
+						IP address, browser details, and request time, in its server logs. How long
+						those logs are kept depends on the provider and its settings. FReader does
+						not currently have an analytics or crash-reporting collection service
+						connected. The analytics and crash-report controls shown in some app
+						settings are placeholders and do not enable data collection.
+					</p>
+				</LegalSection>
+
+				<LegalSection title="Messages you send us">
+					<p>
+						If you email us, we receive the address and message you choose to send.
+						We use them to respond and handle the request. Your email provider may
+						also store copies according to its own policies. Contact us at{" "}
+						<a className="text-foreground underline underline-offset-4" href="mailto:freader@mail.com">
+							freader@mail.com
+						</a>
+						.
+					</p>
+				</LegalSection>
+
+				<LegalSection title="Your choices and data rights">
+					<p>
+						You can manage or delete app data using the app and your device's storage
+						controls. Removing a library entry does not delete an original file in a
+						watched folder. Keep your own backups of files and reading data you want
+						to preserve; FReader does not keep a cloud copy.
+					</p>
+					<p>
+						Depending on where you live, privacy law may give you rights to request
+						access to, correction of, or deletion of personal information, or to object
+						to or limit certain processing. Email us to make a request. You may also
+						contact your local data protection authority.
+					</p>
+				</LegalSection>
+
+				<LegalSection title="Children and policy changes">
+					<p>
+						FReader is not designed to collect personal information from children.
+						We will update this page if our data practices change. The effective date
+						at the top shows when this version took effect.
+					</p>
+				</LegalSection>
+			</LegalPage>
+		</>
+	);
+}

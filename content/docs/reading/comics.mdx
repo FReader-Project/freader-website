@@ -1,0 +1,21 @@
+---
+title: Comics
+description: The CBZ reader — modes, spreads, chapters, and large-archive support.
+---
+
+- **Modes** — paginated or vertical scroll. Vertical mode keeps loading as you
+  scroll, so the page counter, progress bar, and preloading follow the viewport.
+- **Spreads** — single page or double-page spread, with a right-to-left mode for
+  manga.
+- **Chapters** — `ComicInfo.xml` page types produce real chapter boundaries with
+  cover badges; without it, generated chapters are used.
+- **Navigation** — tap or swipe to turn pages, a scrubber to jump anywhere, and
+  a thumbnail strip to preview.
+- **Bookmarks** — saved per page.
+
+## Large comics
+
+Large comics are opened with a partial-read reader that inflates one page at a
+time rather than the whole archive, which keeps big files usable on devices with
+limited memory. If a page cannot be read, the reader says so and lets you retry
+instead of hanging on a spinner.
