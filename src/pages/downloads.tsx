@@ -6,18 +6,23 @@ import {
 	Images,
 	Monitor,
 	Smartphone,
+	Terminal,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { DeviceDialog } from "../components/landing";
+import { getReleaseLinks, type ReleaseLinks } from "../lib/releases";
 
 type Status = "available" | "development" | "planned";
+
+type DownloadLink = { label: string; href: string };
 
 type Item = {
 	icon: ReactNode;
 	title: string;
 	desc: string;
 	status: Status;
-	href?: string;
+	links?: DownloadLink[];
+	version?: string | null;
 };
 
 const STATUS: Record<
@@ -44,40 +49,74 @@ const STATUS: Record<
 	},
 };
 
-const items: Item[] = [
-	// Re-enable when the web app is live (and add Globe back to the lucide import):
-	// {
-	// 	icon: <Globe className="size-6" />,
-	// 	title: "Web app",
-	// 	desc: "Runs in the browser with a local library. No install, no account.",
-	// 	status: "available",
-	// 	href: "#",
-	// },
-	{
-		icon: <Monitor className="size-6" />,
-		title: "Windows",
-		desc: "Native desktop app on Tauri, with a real window chrome and ⌘K search.",
-		status: "development",
-	},
-	{
-		icon: <Apple className="size-6" />,
-		title: "macOS",
-		desc: "Apple Silicon and Intel. Shares the same desktop app and reader.",
-		status: "development",
-	},
-	{
-		icon: <Smartphone className="size-6" />,
-		title: "Android",
-		desc: "Background audio, lock-screen controls, native PDF, and folder access.",
-		status: "development",
-	},
-	{
-		icon: <Smartphone className="size-6" />,
-		title: "iOS",
-		desc: "iPhone and iPad. Built from the same React Native app as Android.",
-		status: "planned",
-	},
-];
+// Platform cards are derived from the latest published releases on the
+// public downloads repo (fetched at build time). Whenever an artifact for a
+// platform exists, its card flips to "Available" with a real download
+// link; platforms without an artifact keep their progress state. See
+// src/lib/releases.ts — new releases rebuild the site automatically.
+function buildItems(desktop: ReleaseLinks, mobile: ReleaseLinks): Item[] {
+	return [
+		// Re-enable when the web app is live (and add Globe back to the lucide import):
+		// {
+		// 	icon: <Globe className="size-6" />,
+		// 	title: "Web app",
+		// 	desc: "Runs in the browser with a local library. No install, no account.",
+		// 	status: "available",
+		// 	links: [{ label: "Open", href: "#" }],
+		// },
+		{
+			icon: <Monitor className="size-6" />,
+			title: "Windows",
+			desc: "Native desktop app on Tauri, with a real window chrome and ⌘K search.",
+			status: desktop.windows ? "available" : "development",
+			links: desktop.windows
+				? [{ label: "Download", href: desktop.windows }]
+				: undefined,
+			version: desktop.version,
+		},
+		{
+			icon: <Apple className="size-6" />,
+			title: "macOS",
+			desc: "Apple Silicon and Intel. Shares the same desktop app and reader.",
+			status: desktop.macApple || desktop.macIntel ? "available" : "development",
+			links: (
+				[
+					desktop.macApple
+						? { label: "Apple Silicon", href: desktop.macApple }
+						: null,
+					desktop.macIntel ? { label: "Intel", href: desktop.macIntel } : null,
+				] satisfies (DownloadLink | null)[]
+			).filter((l): l is DownloadLink => l !== null),
+			version: desktop.version,
+		},
+		{
+			icon: <Terminal className="size-6" />,
+			title: "Linux",
+			desc: "AppImage, .deb, and .rpm packages of the same desktop app.",
+			status: desktop.linux ? "available" : "development",
+			links: desktop.linux
+				? [{ label: "Download", href: desktop.linux }]
+				: undefined,
+			version: desktop.version,
+		},
+		{
+			icon: <Smartphone className="size-6" />,
+			title: "Android",
+			desc: "Background audio, lock-screen controls, native PDF, and folder access.",
+			status: mobile.android ? "available" : "development",
+			links: mobile.android
+				? [{ label: "Download APK", href: mobile.android }]
+				: undefined,
+			version: mobile.version,
+		},
+		{
+			icon: <Smartphone className="size-6" />,
+			title: "iOS",
+			desc: "iPhone and iPad. Built from the same React Native app as Android.",
+			status: "planned",
+		},
+	];
+}
 
 const formatGroups = [
 	{
@@ -132,13 +171,16 @@ function Progress({ status }: { status: Status }) {
 	);
 }
 
-export default function Downloads() {
+export default async function Downloads() {
+	const { desktop, mobile } = await getReleaseLinks();
+	const items = buildItems(desktop, mobile);
+
 	return (
 		<>
 			<title>Download FReader, ebook, comic & audiobook reader</title>
 			<meta
 				name="description"
-				content="Follow FReader development for Windows, macOS and Android, with iOS planned. See supported formats and platform status."
+				content="Download FReader for Windows, macOS, Linux and Android. One reader for ebooks, comics, manga, and audiobooks, with iOS planned."
 			/>
 			<meta property="og:title" content="Download FReader" />
 			<meta
@@ -161,8 +203,9 @@ export default function Downloads() {
 						Download FReader
 					</h1>
 					<p className="text-muted-foreground mx-auto mt-5 max-w-xl text-pretty sm:text-lg">
-						A universal reader for ebooks, comics, manga, and audiobooks, with
-						desktop builds and mobile development underway.
+						A universal reader for ebooks, comics, manga, and audiobooks.
+						Windows, macOS, Linux, and Android builds are available; iOS is
+						planned.
 					</p>
 					<div className="mt-8 flex flex-wrap items-center justify-center gap-2">
 						{chips.map((c) => (
@@ -243,7 +286,6 @@ export default function Downloads() {
 
 					<div className="grid gap-4 sm:grid-cols-2">
 						{items.map((it) => {
-							const live = it.status === "available" && it.href;
 							return (
 								<div
 									key={it.title}
@@ -262,14 +304,32 @@ export default function Downloads() {
 									</p>
 
 									<div className="border-border/60 mt-6 border-t pt-5">
-										{live ? (
-											<a
-												href={it.href}
-												className="bg-primary text-primary-foreground inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium hover:opacity-90"
-											>
-												<DownloadIcon className="size-4" />
-												{it.title === "Web app" ? "Open" : "Download"}
-											</a>
+										{it.status === "available" && it.links?.length ? (
+											<div className="space-y-2">
+												{it.version && (
+													<p className="text-muted-foreground text-xs">
+														Latest: {it.version}
+													</p>
+												)}
+												<div className="flex gap-2">
+													{it.links.map((link) => (
+														<a
+															key={link.href}
+															href={link.href}
+															target="_blank"
+															rel="noreferrer"
+															className={`bg-primary text-primary-foreground inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium hover:opacity-90 ${
+																it.links && it.links.length > 1
+																	? "flex-1"
+																	: "w-full"
+															}`}
+														>
+															<DownloadIcon className="size-4" />
+															{link.label}
+														</a>
+													))}
+												</div>
+											</div>
 										) : (
 											<Progress status={it.status} />
 										)}
