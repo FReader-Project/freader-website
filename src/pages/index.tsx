@@ -18,65 +18,65 @@ import {
 const HERO_MEDIA = "/media/app-home-desktop.png";
 const DEVICES = {
 	desktop: {
-		label: "Desktop",
-		title: "Manga, streamed in",
+		label: "Desktop · Windows, macOS, Linux",
+		title: "Browse MangaDex",
 		description:
-			"Browse MangaDex alongside your local library. Read online, keep nothing.",
+			"Discover series and read chapters online. MangaDex titles stay separate from your local library.",
 	},
 	mobile: {
-		label: "Mobile · Android available, iOS planned",
-		title: "Pick up wherever you are",
+		label: "Android available · iOS planned",
+		title: "Your library on Android",
 		description:
-			"A touch-friendly home with continue-reading, collections and background listening.",
+			"Keep your collection close with touch-friendly browsing, continue reading, and background audio.",
 	},
 };
 const features: Feature[] = [
 	{
 		title: "Ebooks & PDFs",
-		short: "EPUB, MOBI and PDF, beautifully paginated.",
-		long: "A real paginating engine for EPUB and MOBI with custom fonts, sizes, spacing and themes. Search inside the book and resume at the exact spot you left off. PDFs get a dedicated viewer with zoom and progress tracking.",
+		short: "EPUB, MOBI and PDF, with reading settings you can tune.",
+		long: "Read EPUB and MOBI with adjustable fonts, sizes, spacing and themes. Search inside a book and return to where you left off. PDFs have a dedicated viewer with zoom and reading progress.",
 		media: "/media/app-text-reader-desktop.png",
 	},
 	{
 		title: "Comics & Manga",
-		short: "Paged or scrolling, left-to-right or right-to-left.",
-		long: "Double-page spreads, continuous scroll, right-to-left reading and chapter boundaries read straight from your files. Browse and read manga from MangaDex too, with a continue-reading shelf.",
+		short: "CBZ comics with paged, scrolling and right-to-left layouts.",
+		long: "Read CBZ comics as single pages, double-page spreads or a continuous scroll, with right-to-left support and chapter markers from your files. Browse and read manga online through MangaDex.",
 		media: "/media/app-reader-desktop.png",
 	},
 	{
 		title: "Audiobooks",
-		short: "Chapters, speed control and a sleep timer.",
-		long: "Chapters are detected from the files themselves. Play at 0.75x to 2x, set a sleep timer, drop bookmarks, and keep listening in the background with lock-screen controls.",
+		short: "Chapters, playback speed and a sleep timer.",
+		long: "FReader detects chapters in supported audio files. Adjust playback speed, set a sleep timer, save bookmarks, and keep listening in the background with lock-screen controls.",
 			// media: "/media/audiobooks.mp4",
 	},
 	{
 		title: "Smart library",
-		short: "Import once and everything organizes itself.",
-		long: "Import files or watch a folder in place. Covers come from inside the files, series are grouped automatically, and collections plus a ⌘K palette keep everything findable.",
+		short: "Import files or watch a folder. Find books by series or collection.",
+		long: "Copy files into FReader's managed library or watch an external folder in place. FReader extracts available covers, groups files into series, and helps you find them with collections and quick search.",
 		media: "/media/app-home-desktop.png",
 	},
 	{
 		title: "Cross-platform",
-		short: "A desktop workspace and a mobile library.",
-		long: "Desktop builds target Windows, macOS, and Linux. An Android build is available, and iOS is planned.",
+		short: "Desktop and Android, with a local library on each device.",
+		long: "FReader is available for Windows, macOS, Linux and Android. Your library stays on its device; cross-device sync isn't available yet. iOS is planned.",
 		media: "/media/app-home-desktop.png",
 	},
 	{
 		title: "Customizable",
-		short: "Tune the reading experience to your liking.",
-		long: "Adjust font sizes, line spacing, margins, and themes to make long reading sessions feel right.",
+		short: "Make the page feel right for you.",
+		long: "Adjust fonts, text size, spacing, margins and reader themes to suit how you like to read.",
 		media: "/media/app-home-desktop.png",
 	},
 	{
 		title: "Offline access",
-		short: "Read without an internet connection.",
-		long: "Once you've downloaded your books, comics, and audiobooks, you can read them anywhere, anytime. No need for an internet connection.",
+		short: "Read and listen to files stored on your device.",
+		long: "Your on-device books, comics and audio work offline. MangaDex is an online source, so browsing and reading its chapters requires an internet connection.",
 		media: "/media/app-home-desktop.png",
 	}
 ];
 
 const homeDescription =
-	"Keep EPUB, MOBI, PDF, CBZ comics, manga, and audiobooks together in one private library with FReader. Available for desktop and Android; no account required.";
+	"Read EPUB, MOBI, PDF, CBZ comics, and audiobooks with FReader. Keep your library on-device, browse manga on MangaDex, and read without an account.";
 
 const structuredData = {
 	"@context": "https://schema.org",
@@ -119,7 +119,7 @@ const points = [
 export default function Home() {
 	return (
 		<>
-			<title>FReader: Private Ebook, Comic &amp; Audiobook Reader</title>
+			<title>FReader: Ebook, Comic, Manga &amp; Audiobook Reader</title>
 			<meta name="description" content={homeDescription} />
 			<meta
 				property="og:title"
@@ -138,12 +138,12 @@ export default function Home() {
 				{/* Hero */}
 				<section className="mx-auto max-w-5xl pt-20 pb-24 text-center sm:pt-28">
 					<h1 className="text-5xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-6xl md:text-7xl">
-						<span className="text-primary">FReader</span>: your private
-						library for ebooks, comics, manga, and audiobooks.
+						<span className="text-primary">FReader</span>: one private reader
+						for ebooks, comics, manga, and audiobooks.
 					</h1>
 					<p className="text-muted-foreground mx-auto mt-7 max-w-xl text-base text-pretty sm:text-lg">
-						Keep your collection on your device. Read offline, browse MangaDex,
-						and pick up across desktop and Android without an account.
+						Keep your own files in a library on your device. Read offline or
+						browse manga on MangaDex online—no account needed.
 					</p>
 					<div className="mt-10 flex flex-wrap items-center justify-center gap-3">
 						<Link
@@ -156,13 +156,13 @@ export default function Home() {
 							href="/docs"
 							className="hover:bg-card rounded-lg px-5 py-2.5 text-sm font-medium"
 						>
-							Docs
+							Read the guide
 						</Link>
 					</div>
 
 		<Media
 	src={HERO_MEDIA}
-	alt="FReader library"
+	alt="FReader's desktop library with book covers and collection navigation"
 	className="mt-20 rounded-2xl shadow-2xl"
 />
 				</section>
@@ -171,14 +171,14 @@ export default function Home() {
 				<section className="mx-auto max-w-6xl py-12 sm:py-20">
 					<div className="mx-auto max-w-2xl text-center">
 						<p className="text-primary text-sm font-medium">
-							One library, your devices
+							A local library on each device
 						</p>
 						<h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-							A comfortable place for every kind of reading.
+							A comfortable reader for desktop and Android.
 						</h2>
 						<p className="text-muted-foreground mt-4">
-							Settle in at your desk or pick up your library on the go. FReader
-							brings books, comics, manga, and audiobooks together.
+							Browse your local collection on desktop or Android. Each device
+							keeps its own library; cross-device sync isn't available yet.
 						</p>
 					</div>
 
@@ -246,10 +246,10 @@ export default function Home() {
 				<section id="features" className="mx-auto max-w-5xl scroll-mt-28 py-24">
 					<div className="text-center">
 						<h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-						Everything you read, in one place.
+						One app for the things you read.
 						</h2>
 						<p className="text-muted-foreground mx-auto mt-3 max-w-md">
-							Explore what FReader can do.
+							From files stored on your device to manga read online.
 						</p>
 					</div>
 
@@ -269,7 +269,7 @@ export default function Home() {
 		</span>
 
 		<h2 className="mt-6 text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
-			Your whole library,
+			Your reading,
 			<br />
 			<span className="from-primary bg-gradient-to-r to-white/80 bg-clip-text text-transparent">
 				ready when you are.
@@ -277,7 +277,7 @@ export default function Home() {
 		</h2>
 
 		<p className="text-muted-foreground mx-auto mt-5 max-w-md text-pretty sm:text-lg">
-			Import your books, comics and audiobooks and start reading.
+			Choose a platform, add your files, and make FReader your own.
 		</p>
 
 		<div className="mt-10 flex flex-wrap items-center justify-center gap-3">

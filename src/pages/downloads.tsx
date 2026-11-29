@@ -67,7 +67,7 @@ function buildItems(desktop: ReleaseLinks, mobile: ReleaseLinks): Item[] {
 		{
 			icon: <Monitor className="size-6" />,
 			title: "Windows",
-			desc: "Native desktop app on Tauri, with a real window chrome and ⌘K search.",
+			desc: "Browse and read your collection in a full desktop app.",
 			status: desktop.windows ? "available" : "development",
 			links: desktop.windows
 				? [{ label: "Download", href: desktop.windows }]
@@ -77,7 +77,7 @@ function buildItems(desktop: ReleaseLinks, mobile: ReleaseLinks): Item[] {
 		{
 			icon: <Apple className="size-6" />,
 			title: "macOS",
-			desc: "Apple Silicon and Intel. Shares the same desktop app and reader.",
+			desc: "A full desktop reading experience for macOS. Choose a build listed below.",
 			status: desktop.macApple || desktop.macIntel ? "available" : "development",
 			links: (
 				[
@@ -92,7 +92,7 @@ function buildItems(desktop: ReleaseLinks, mobile: ReleaseLinks): Item[] {
 		{
 			icon: <Terminal className="size-6" />,
 			title: "Linux",
-			desc: "AppImage, .deb, and .rpm packages of the same desktop app.",
+			desc: "Desktop reading on Linux, with downloads listed as packages are published.",
 			status: desktop.linux ? "available" : "development",
 			links: desktop.linux
 				? [{ label: "Download", href: desktop.linux }]
@@ -102,7 +102,7 @@ function buildItems(desktop: ReleaseLinks, mobile: ReleaseLinks): Item[] {
 		{
 			icon: <Smartphone className="size-6" />,
 			title: "Android",
-			desc: "Background audio, lock-screen controls, native PDF, and folder access.",
+			desc: "Read on Android with touch-friendly navigation, background audio, and native PDF viewing.",
 			status: mobile.android ? "available" : "development",
 			links: mobile.android
 				? [{ label: "Download APK", href: mobile.android }]
@@ -112,7 +112,7 @@ function buildItems(desktop: ReleaseLinks, mobile: ReleaseLinks): Item[] {
 		{
 			icon: <Smartphone className="size-6" />,
 			title: "iOS",
-			desc: "iPhone and iPad. Built from the same React Native app as Android.",
+			desc: "An iPhone and iPad version is planned. There is no iOS download yet.",
 			status: "planned",
 		},
 	];
@@ -177,15 +177,15 @@ export default async function Downloads() {
 
 	return (
 		<>
-			<title>Download FReader, ebook, comic & audiobook reader</title>
+			<title>Download FReader | Ebooks, Comics & Audiobooks</title>
 			<meta
 				name="description"
-				content="Download FReader for Windows, macOS, Linux and Android. One reader for ebooks, comics, manga, and audiobooks, with iOS planned."
+				content="Check platform availability and official FReader downloads for ebooks, CBZ comics, manga, and audiobooks. iOS is planned."
 			/>
 			<meta property="og:title" content="Download FReader" />
 			<meta
 				property="og:description"
-				content="One reader for ebooks, comics, manga, and audiobooks."
+				content="Check current platform availability and official downloads for FReader, a reader for ebooks, comics, manga, and audiobooks."
 			/>
 
 			<div className="px-4">
@@ -197,15 +197,15 @@ export default async function Downloads() {
 					/>
 					<span className="border-primary/30 bg-primary/10 text-primary inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium">
 						<span className="bg-primary size-1.5 animate-pulse rounded-full" />
-						In active development
+						Actively developed
 					</span>
 					<h1 className="mt-6 text-5xl font-semibold tracking-tight text-balance sm:text-6xl">
 						Download FReader
 					</h1>
 					<p className="text-muted-foreground mx-auto mt-5 max-w-xl text-pretty sm:text-lg">
-						A universal reader for ebooks, comics, manga, and audiobooks.
-						Windows, macOS, Linux, and Android builds are available; iOS is
-						planned.
+						Keep your ebooks, comics, and audiobooks together in a local
+						library, and browse MangaDex alongside it. Check your platform
+						below for the latest published build.
 					</p>
 					<div className="mt-8 flex flex-wrap items-center justify-center gap-2">
 						{chips.map((c) => (
@@ -224,7 +224,7 @@ export default async function Downloads() {
 						className="bg-primary text-primary-foreground mt-6 inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium hover:opacity-90"
 					>
 						<DownloadIcon className="size-4" />
-						View official releases
+						All releases on GitHub
 					</a>
 				</section>
 
@@ -237,15 +237,16 @@ export default async function Downloads() {
 						/>
 						<div>
 							<p className="text-primary text-sm font-medium">
-								One library across screens
+								Built for desktop and Android
 							</p>
 							<h2 className="mt-3 text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
-								Made for a desk. Ready for the go.
+								Comfortable at home or on the go.
 							</h2>
 							<p className="text-muted-foreground mt-4 text-sm leading-relaxed">
-								The desktop app gives your collection room to breathe. The
-								mobile app keeps it close, with touch-friendly navigation,
-								folder access, and background audio.
+								Use the desktop app for a roomy library view, or take FReader
+								with you on Android for touch-friendly browsing and background
+								audio. Each installation keeps its own library; cross-device
+								sync isn't available yet.
 							</p>
 							<p className="text-muted-foreground mt-4 text-xs">
 								Illustrative previews · Tap a device to enlarge.
@@ -277,10 +278,11 @@ export default async function Downloads() {
 				<section className="mx-auto max-w-5xl pb-20">
 					<div className="mb-8 text-center sm:text-left">
 						<h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-							Choose your platform
+							Download for your platform
 						</h2>
 						<p className="text-muted-foreground mt-2 text-sm">
-							Builds appear here as soon as they're ready.
+							Availability is shown for each platform. Download buttons link to
+							official GitHub releases.
 						</p>
 					</div>
 
@@ -347,8 +349,8 @@ export default async function Downloads() {
 							Formats supported today
 						</h2>
 						<p className="text-muted-foreground mt-2 text-sm">
-							Every format is read by a parser built for it, no conversions
-							required.
+							Open supported files directly—no conversion needed. CBZ is
+							supported for comic archives; CBR isn't supported yet.
 						</p>
 
 						<div className="mt-8 grid gap-8 sm:grid-cols-3">
@@ -380,8 +382,8 @@ export default async function Downloads() {
 						</div>
 
 						<p className="text-muted-foreground border-border/60 mt-8 border-t pt-5 text-xs">
-							FReader is under active development, so availability and format
-							support are still moving.
+							FReader is actively developed. Check the platform cards above for
+							current download availability.
 						</p>
 					</div>
 				</section>
