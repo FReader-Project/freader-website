@@ -24,7 +24,7 @@ const DEVICES = {
 			"Browse MangaDex alongside your local library. Read online, keep nothing.",
 	},
 	mobile: {
-		label: "Mobile · Android, iOS planned",
+		label: "Mobile · Android available, iOS planned",
 		title: "Pick up wherever you are",
 		description:
 			"A touch-friendly home with continue-reading, collections and background listening.",
@@ -58,7 +58,7 @@ const features: Feature[] = [
 	{
 		title: "Cross-platform",
 		short: "A desktop workspace and a mobile library.",
-		long: "Desktop builds target Windows, macOS, and Linux. Android is in development, and iOS is planned.",
+		long: "Desktop builds target Windows, macOS, and Linux. An Android build is available, and iOS is planned.",
 		media: "/media/app-home-desktop.png",
 	},
 	{
@@ -74,6 +74,29 @@ const features: Feature[] = [
 		media: "/media/app-home-desktop.png",
 	}
 ];
+
+const homeDescription =
+	"Keep EPUB, MOBI, PDF, CBZ comics, manga, and audiobooks together in one private library with FReader. Available for desktop and Android; no account required.";
+
+const structuredData = {
+	"@context": "https://schema.org",
+	"@type": "SoftwareApplication",
+	name: "FReader",
+	applicationCategory: "BooksApplication",
+	operatingSystem: "Windows, macOS, Linux, Android",
+	url: "https://freader-website.vercel.app/",
+	downloadUrl: "https://github.com/FReader-Project/freader-downloads/releases",
+	description: homeDescription,
+	offers: {
+		"@type": "Offer",
+		price: "0",
+		priceCurrency: "USD",
+	},
+	sameAs: [
+		"https://github.com/FReader-Project/freader-website",
+		"https://github.com/FReader-Project/freader-downloads",
+	],
+};
 
 const points = [
 	{
@@ -96,29 +119,31 @@ const points = [
 export default function Home() {
 	return (
 		<>
-			<title>One reader for ebooks, comics, and audiobooks</title>
-			<meta
-				name="description"
-				content="FReader brings EPUB, MOBI, PDF, CBZ and audiobooks into one private library across desktop and mobile."
-			/>
+			<title>FReader: Private Ebook, Comic &amp; Audiobook Reader</title>
+			<meta name="description" content={homeDescription} />
 			<meta
 				property="og:title"
-				content="FReader, universal ebook, comic & audiobook reader"
+				content="FReader: Your Private Reading Library"
 			/>
 			<meta
 				property="og:description"
-				content="Your reading library in one private app, with desktop and mobile builds in development."
+				content={homeDescription}
+			/>
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
 			/>
 
 			<div className="px-4">
 				{/* Hero */}
 				<section className="mx-auto max-w-5xl pt-20 pb-24 text-center sm:pt-28">
 					<h1 className="text-5xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-6xl md:text-7xl">
-						<span className="text-primary">One reader</span> for everything you
-						read and hear.
+						<span className="text-primary">FReader</span>: your private
+						library for ebooks, comics, manga, and audiobooks.
 					</h1>
 					<p className="text-muted-foreground mx-auto mt-7 max-w-xl text-base text-pretty sm:text-lg">
-						Ebooks, comics, manga, and audiobooks in one library across desktop and mobile.
+						Keep your collection on your device. Read offline, browse MangaDex,
+						and pick up across desktop and Android without an account.
 					</p>
 					<div className="mt-10 flex flex-wrap items-center justify-center gap-3">
 						<Link
@@ -279,7 +304,7 @@ export default function Home() {
 				<Monitor className="size-4" /> Windows · macOS · Linux
 			</span>
 			<span className="inline-flex items-center gap-1.5">
-				<Smartphone className="size-4" /> Android · iOS soon
+				<Smartphone className="size-4" /> Android · iOS planned
 			</span>
 		</div>
 	</CtaCard>

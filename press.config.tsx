@@ -22,12 +22,17 @@ const docs = defineDocs({
 export default createPress(docs.toFumadocsSource({ baseDir: "docs" })).config({
 	site: {
 		name: "FReader",
-		// Production URL — drives the sitemap <loc> entries, robots Sitemap
-		// directive, and og:url/canonical generation. PLACEHOLDER: swap to the
-		// real domain before deploying (one line, everything else follows).
+		// Canonical production origin used by sitemap, robots, and canonical URLs.
 		baseUrl: "https://freader-website.vercel.app",
 	},
 	head: [
+		{
+			tag: "meta",
+			attrs: {
+				name: "google-site-verification",
+				content: "56YRk10pgYVLpo-Z9unRynWcaCZArg2umNJjRTt-3Ko",
+			},
+		},
 		{ tag: "link", attrs: { rel: "preconnect", href: "https://fonts.googleapis.com" } },
 		{
 			tag: "link",
