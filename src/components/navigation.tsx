@@ -1,7 +1,8 @@
 "use client";
 import { Link } from "fumapress/client";
-import { MenuIcon, XIcon,ArrowRight, ChevronUp, Globe } from "lucide-react";
+import { MenuIcon, XIcon, ArrowRight, ChevronUp, Globe, Moon, Sun } from "lucide-react";
 import React, { useEffect, useState } from "react";
+import { useTheme } from "fumadocs-ui/provider/base";
 import { Portal, PortalBackdrop } from "../components/ui/portal";
 import { Button, buttonVariants } from "../components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
@@ -27,10 +28,11 @@ export function SiteHeader() {
 	const scrolled = useScroll(10);
 	const [open, setOpen] = React.useState(false);
 
+	
 	return (
 		<header
 			className={cn(
-				"sticky top-0 z-50 mx-auto w-full max-w-6xl border-b border-transparent py-2 md:rounded-md md:border md:transition-all md:ease-out",
+				"sticky top-0 z-50 mx-auto w-full max-w-6xl border-b border-transparent py-1 md:rounded-md md:border md:transition-all md:ease-out",
 				{
 					"border-border bg-background/95 supports-backdrop-filter:bg-background/50 backdrop-blur-sm md:top-2 md:max-w-5xl md:shadow":
 						scrolled,
@@ -39,7 +41,7 @@ export function SiteHeader() {
 		>
 			<nav
 				className={cn(
-					"flex h-14 w-full items-center justify-between px-4 md:h-12 md:transition-all md:ease-out",
+					"flex h-10 w-full items-center justify-between px-4 md:h-12 md:transition-all md:ease-out",
 					{
 						"md:px-2": scrolled,
 					},
@@ -71,6 +73,7 @@ export function SiteHeader() {
 	))}
 </div>
 				</div>
+			
 				<Button size="lg" render={<Link href="/downloads" />}>
 					Get FReader
 				</Button>
@@ -169,8 +172,8 @@ const socialLinks = [
 const maker = {
 	name: "WiZtEk",
 	handle: "@abdulkareemoj",
-	avatar: "https://github.com/shadcn.png", // swap for your real photo
-	bio: "Software engineer building products that help people read, listen and get more done.",
+	avatar: "https://abdulkareemoj.vercel.app/_astro/social-card.Btj-FRAP_ZUUqRu.webp", // swap for your real photo
+	bio: "Software engineer building products for the web and mobile. ",
 	site: "https://abdulkareemoj.vercel.app",
 	links: [
 		{ label: "GitHub", href: "#", icon: <GitHubIcon /> },
@@ -179,8 +182,8 @@ const maker = {
 	],
 	// placeholder entries, replace with your real projects
 	projects: [
-		{ name: "FReader", desc: "Ebooks, comics and audiobooks in one app", href: "/" },
-		{ name: "ReadrSync", desc: "cross-platform bookmark and RSS reader", href: "https://readr-sync-website.vercel.app/" },
+		// { name: "FReader", desc: "Ebooks, comics and audiobooks in one app", href: "/" },
+		{ name: "ReadrSync", desc: "Cross-platform bookmark and RSS reader", href: "https://readr-sync-website.vercel.app/" },
 		{ name: "Foreum", desc: "Open-source forum software for building and running online communities.", href: "https://github.com/Foreum/foreum" },
 		{ name: "DonationsApp", desc: "Ko-fi template for creators.", href: "https://donations-app-one.vercel.app/" },
 		{ name: "OnAShirt", desc: "Put something on a shirt.", href: "https://shirt-app-rho.vercel.app/" },
@@ -282,6 +285,12 @@ function BuiltBy() {
 }
 
 export function SiteFooter() {
+	useEffect(() => setThemeReady(true), []);
+
+
+		const [themeReady, setThemeReady] = React.useState(false);
+	const { resolvedTheme, setTheme } = useTheme();
+
 	return (
 		<footer className="px-12 py-4">
 			<div className="flex flex-col gap-6 py-6">
@@ -328,20 +337,34 @@ export function SiteFooter() {
 				<nav aria-label="Legal">
 					<ul className="flex gap-4">
 						<li>
-							<a className="hover:text-foreground" href="/privacy-policy">
+							<Link className="hover:text-foreground" href="/privacy-policy">
 								Privacy
-							</a>
+							</Link>
 						</li>
 						<li>
-							<a className="hover:text-foreground" href="/terms-and-conditions">
+							<Link className="hover:text-foreground" href="/terms-and-conditions">
 								Terms
-							</a>
+							</Link>
 						</li>
 					</ul>
 				</nav>
-
+<div className="flex items-center gap-2">	<Button
+					aria-label="Toggle color theme"
+					title="Toggle color theme"
+					onClick={() =>
+						setTheme(resolvedTheme === "dark" ? "light" : "dark")
+					}
+					size="icon"
+					variant="outline"
+				>
+					{themeReady && resolvedTheme === "dark" ? (
+						<Sun aria-hidden="true" />
+					) : (
+						<Moon aria-hidden="true" />
+					)}
+				</Button>
 				 <BuiltBy />
-			</div>
+			</div></div>
 		</footer>
 	);
 }

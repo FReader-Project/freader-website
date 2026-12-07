@@ -83,6 +83,12 @@ export default createPress(docs.toFumadocsSource({ baseDir: "docs" })).config({
 			: []),
 	] as HeadTag[],
 	ui: {
+		providerProps: {
+			theme: {
+				defaultTheme: "system",
+				enableSystem: true,
+			},
+		},
 		layoutProps: {
 			nav: {
 				title: (

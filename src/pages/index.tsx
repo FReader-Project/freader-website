@@ -46,13 +46,13 @@ const features: Feature[] = [
 		title: "Comics & Manga",
 		short: "CBZ comics with paged, scrolling and right-to-left layouts.",
 		long: "Read CBZ comics as single pages, double-page spreads or a continuous scroll, with right-to-left support and chapter markers from your files. Browse and read manga online through MangaDex.",
-		media: "/media/app-reader-desktop.png",
+		media: "/media/app-comic-desktop.png",
 	},
 	{
 		title: "Audiobooks",
 		short: "Chapters, playback speed and a sleep timer.",
 		long: "FReader detects chapters in supported audio files. Adjust playback speed, set a sleep timer, save bookmarks, and keep listening in the background with lock-screen controls.",
-			// media: "/media/audiobooks.mp4",
+			media: "/media/app-audiobook-desktop.png",
 	},
 	{
 		title: "Smart library",
@@ -70,13 +70,13 @@ const features: Feature[] = [
 		title: "Customizable",
 		short: "Make the page feel right for you.",
 		long: "Adjust fonts, text size, spacing, margins and reader themes to suit how you like to read.",
-		media: "/media/app-home-desktop.png",
+		media: "/media/app-customization-desktop.png",
 	},
 	{
 		title: "Offline access",
 		short: "Read and listen to files stored on your device.",
 		long: "Your on-device books, comics and audio work offline. MangaDex is an online source, so browsing and reading its chapters requires an internet connection.",
-		media: "/media/app-home-desktop.png",
+		media: "/media/app-offline-desktop.png",
 	}
 ];
 
@@ -295,7 +295,7 @@ export default function Home() {
 			</Link>
 			<Link
 				href="/docs"
-				className="rounded-lg border border-white/10 bg-white/5 px-6 py-3 text-sm font-medium backdrop-blur hover:bg-white/10"
+				className="rounded-lg border border-border bg-muted/50 px-6 py-3 text-sm font-medium backdrop-blur hover:bg-muted"
 			>
 				Read the docs
 			</Link>
