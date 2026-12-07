@@ -14,8 +14,13 @@ import {
 	FeatureDialog,
 	Media,
 } from "../components/landing";
+import { getStaticPageOgImage } from "../lib/og-image";
 
 const HERO_MEDIA = "/media/app-home-desktop.png";
+export function getConfig() {
+	return { data: { ogImage: getStaticPageOgImage("home") } };
+}
+
 const DEVICES = {
 	desktop: {
 		label: "Desktop · Windows, macOS, Linux",

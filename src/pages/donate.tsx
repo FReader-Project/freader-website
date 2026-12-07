@@ -1,5 +1,11 @@
 import { ArrowUpRight, BookOpen, Bug, Code2, Heart, Sparkles } from "lucide-react";
 import { Link } from "fumapress/client";
+import { getStaticPageOgImage } from "../lib/og-image";
+
+export function getConfig() {
+	return { data: { ogImage: getStaticPageOgImage("donate") } };
+}
+
 const waysToHelp = [
 	{
 		icon: <Bug className="size-5" />,

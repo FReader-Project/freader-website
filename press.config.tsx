@@ -1,8 +1,9 @@
-import { createPress } from "fumapress";
+import { createPress, recommendedPreset, type HeadTag } from "fumapress";
 import { metaSchema, pageSchema } from "fumapress/schema";
 import { defineDocs } from "fumadocs-mdx/macro";
 import { Link } from "fumapress/client";
 import { Heart } from "lucide-react";
+import { getDocsOgImage } from "./src/lib/og-image";
 
 const docs = defineDocs({
 	dir: "content/docs",
@@ -20,43 +21,51 @@ const docs = defineDocs({
 });
 
 export default createPress(docs.toFumadocsSource({ baseDir: "docs" })).config({
+	preset: recommendedPreset({
+		ogImage: {
+			getImage: getDocsOgImage,
+		},
+	}),
 	site: {
 		name: "FReader",
 		// Canonical production origin used by sitemap, robots, and canonical URLs.
 		baseUrl: "https://freader-website.vercel.app",
 	},
-	head: [
-		{
-			tag: "meta",
-			attrs: {
-				name: "google-site-verification",
-				content: "56YRk10pgYVLpo-Z9unRynWcaCZArg2umNJjRTt-3Ko",
-			},
-		},
-		{ tag: "link", attrs: { rel: "preconnect", href: "https://fonts.googleapis.com" } },
-		{
-			tag: "link",
-			attrs: {
-				rel: "preconnect",
-				href: "https://fonts.gstatic.com",
-				crossorigin: "",
-			},
-		},
-		{
-			tag: "link",
-			attrs: {
-				href: "https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap",
-				rel: "stylesheet",
-			},
-		},
-		// Social share card (generated from public/media/app-home-desktop.png —
-		// regenerate via scripts/make-og.ps1).
-		{ tag: "meta", attrs: { property: "og:image", content: "https://freader-website.vercel.app/og-image.png" } },
-		{ tag: "meta", attrs: { property: "og:image:width", content: "1200" } },
-		{ tag: "meta", attrs: { property: "og:image:height", content: "630" } },
-		{ tag: "meta", attrs: { name: "twitter:card", content: "summary_large_image" } },
-		{ tag: "meta", attrs: { name: "twitter:image", content: "https://freader-website.vercel.app/og-image.png" } },
-	],
+	head: ({ page, route }) => [
+		...(!page && !route
+			? [
+					{
+						tag: "meta" as const,
+						attrs: {
+							name: "google-site-verification",
+							content: "56YRk10pgYVLpo-Z9unRynWcaCZArg2umNJjRTt-3Ko",
+						},
+					},
+					{
+						tag: "link" as const,
+						attrs: {
+							rel: "preconnect",
+							href: "https://fonts.googleapis.com",
+						},
+					},
+					{
+						tag: "link" as const,
+						attrs: {
+							rel: "preconnect",
+							href: "https://fonts.gstatic.com",
+							crossorigin: "",
+						},
+					},
+					{
+						tag: "link" as const,
+						attrs: {
+							href: "https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&family=JetBrains+Mono:wght@0,100..800;1,100..800&display=swap",
+							rel: "stylesheet",
+						},
+					},
+				]
+			: []),
+	] as HeadTag[],
 	ui: {
 		renderPage(props) {
 			const page = props.renderDefault({ layout: "notebook" });

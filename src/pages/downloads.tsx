@@ -10,7 +10,12 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { DeviceDialog } from "../components/landing";
+import { getStaticPageOgImage } from "../lib/og-image";
 import { getReleaseLinks, type ReleaseLinks } from "../lib/releases";
+
+export function getConfig() {
+	return { data: { ogImage: getStaticPageOgImage("downloads") } };
+}
 
 type Status = "available" | "development" | "planned";
 

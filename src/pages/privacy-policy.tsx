@@ -1,4 +1,9 @@
 import { LegalPage, LegalSection } from "../components/legal-page";
+import { getStaticPageOgImage } from "../lib/og-image";
+
+export function getConfig() {
+	return { data: { ogImage: getStaticPageOgImage("privacy") } };
+}
 
 export default function PrivacyPolicy() {
 	return (
