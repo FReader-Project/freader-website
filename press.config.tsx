@@ -2,6 +2,7 @@ import { createPress, recommendedPreset, type HeadTag } from "fumapress";
 import { metaSchema, pageSchema } from "fumapress/schema";
 import { defineDocs } from "fumadocs-mdx/macro";
 import { Link } from "fumapress/client";
+import { Image } from "fumapress/image";
 import { Heart } from "lucide-react";
 import { getDocsOgImage } from "./src/lib/og-image";
 
@@ -32,6 +33,21 @@ export default createPress(docs.toFumadocsSource({ baseDir: "docs" })).config({
 		baseUrl: "https://freader-website.vercel.app",
 	},
 	head: ({ page, route }) => [
+		{
+			tag: "link",
+			attrs: {
+				rel: "icon",
+				href: "/media/icon.ico",
+				type: "image/x-icon",
+			},
+		},
+		{
+			tag: "link",
+			attrs: {
+				rel: "apple-touch-icon",
+				href: "/media/logo-256.png",
+			},
+		},
 		...(!page && !route
 			? [
 					{
@@ -67,6 +83,22 @@ export default createPress(docs.toFumadocsSource({ baseDir: "docs" })).config({
 			: []),
 	] as HeadTag[],
 	ui: {
+		layoutProps: {
+			nav: {
+				title: (
+					<>
+						<Image
+							src="/media/logo-256.png"
+							width={32}
+							height={32}
+							className="size-8"
+							alt=""
+						/>
+						FReader
+					</>
+				),
+			},
+		},
 		renderPage(props) {
 			const page = props.renderDefault({ layout: "notebook" });
 			if (!props.page) return page;

@@ -5,6 +5,7 @@ import React, { useEffect, useState } from "react";
 import { Portal, PortalBackdrop } from "../components/ui/portal";
 import { Button, buttonVariants } from "../components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
+import { Image } from "fumapress/image";
 import { cn } from "../lib/utils";
 import {
 	FacebookIcon,
@@ -48,7 +49,13 @@ export function SiteHeader() {
 					className="hover:bg-muted dark:hover:bg-muted/50 rounded-md p-2"
 					href="/"
 				>
-					<LogoMark className="h-4" />
+					<Image
+						src="/media/logo-256.png"
+						width={32}
+						height={32}
+						alt="FReader"
+						className="size-6"
+					/>
 				</Link>
 
 				<div className="hidden items-center gap-2 md:flex">
@@ -124,32 +131,7 @@ export function SiteHeader() {
 	);
 }
 
-function LogoMark({ className }: { className?: string }) {
-	return (
-		<svg
-			className={className}
-			width="26"
-			height="26"
-			viewBox="0 0 32 32"
-			fill="none"
-			role="img"
-		>
-			<title>FReader</title>
-			<path
-				d="M7 5 H20 L25 10 V27 H7 Z"
-				stroke="oklch(0.85 0.14 165)"
-				strokeWidth="2.2"
-				strokeLinejoin="round"
-			/>
-			<path
-				d="M11 12 H21 M11 17 H21 M11 22 H17"
-				stroke="oklch(0.85 0.14 165)"
-				strokeWidth="2.2"
-				strokeLinecap="round"
-			/>
-		</svg>
-	);
-}
+
 
 const socialLinks = [
 	{
@@ -305,7 +287,14 @@ export function SiteFooter() {
 			<div className="flex flex-col gap-6 py-6">
 				<div className="flex items-center justify-between">
 					<div className="flex items-center gap-2">
-						<LogoMark className="h-4.5" /><nav>
+						<Image
+							src="/media/logo-256.png"
+							width={32}
+							height={32}
+							alt="FReader"
+							className="size-6"
+						/>
+						<nav>
 					<ul className="flex flex-wrap gap-4 font-medium text-muted-foreground text-sm md:gap-6">
 						{navLinks.map((link) => (
 							<li key={link.label}>
