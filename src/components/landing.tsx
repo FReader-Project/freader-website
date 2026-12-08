@@ -341,12 +341,12 @@ export function CtaCard({
 					x.set(-1000);
 					y.set(-1000);
 				}}
-				className="group relative isolate overflow-hidden rounded-[calc(1.5rem-1px)] bg-neutral-950 px-6 py-16 text-center sm:px-12 sm:py-24"
+				className="group relative isolate overflow-hidden rounded-[calc(1.5rem-1px)] bg-background px-6 py-16 text-center sm:px-12 sm:py-24"
 			>
 				{/* grid, faded toward the edges */}
 				<div
 					aria-hidden
-					className="absolute inset-0 -z-20 bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]"
+					className="absolute inset-0 -z-20 bg-[linear-gradient(to_right,rgba(0,0,0,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.05)_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]"
 				/>
 				{/* static glow at the top */}
 				<div
