@@ -51,7 +51,7 @@ export function Media({
 		fit?: Fit;
 	poster?: string;
 }) {
-		const base = cn("w-full", FIT_CLASS[fit]);
+		const base = cn("w-full", FIT_CLASS[fit ?? "contain"]);
 
 if (!src) {
 		return (
@@ -150,7 +150,7 @@ export function FeatureDialog({ feature }: { feature: Feature }) {
 	poster={feature.poster}
 	alt={feature.title}
 	fit={feature.fit ?? "contain"}
-	className="aspect-[16/10]"
+				className="aspect-[16/8]"
 />
 					<div className="p-6">
 						<MorphingDialogTitle className="font-semibold text-lg">
@@ -164,7 +164,7 @@ export function FeatureDialog({ feature }: { feature: Feature }) {
 
 				<MorphingDialogContainer>
 					<MorphingDialogContent
-						style={{ borderRadius: "24px" }}
+						style={{ borderRadius: "6px" }}
 						className="pointer-events-auto relative flex h-auto w-full max-w-2xl flex-col overflow-hidden bg-card"
 					>
 						<DialogMedia
@@ -172,7 +172,7 @@ export function FeatureDialog({ feature }: { feature: Feature }) {
 							poster={feature.poster}
 							alt={feature.title}
 							fit={feature.fit ?? "contain"}
-							className="aspect-[16/10]"
+							className="aspect-[16/8]"
 						/>
 						<div className="p-6 sm:p-8">
 							<MorphingDialogTitle className="font-semibold text-2xl">
