@@ -150,7 +150,7 @@ export function FeatureDialog({ feature }: { feature: Feature }) {
 	poster={feature.poster}
 	alt={feature.title}
 	fit={feature.fit ?? "contain"}
-				className="aspect-[16/8]"
+				className="aspect-[18/8]"
 />
 					<div className="p-6">
 						<MorphingDialogTitle className="font-semibold text-lg">
@@ -172,7 +172,7 @@ export function FeatureDialog({ feature }: { feature: Feature }) {
 							poster={feature.poster}
 							alt={feature.title}
 							fit={feature.fit ?? "contain"}
-							className="aspect-[16/8]"
+							className="aspect-[17/8]"
 						/>
 						<div className="p-6 sm:p-8">
 							<MorphingDialogTitle className="font-semibold text-2xl">

@@ -143,7 +143,7 @@ const socialLinks = [
 		icon: <XSocialIcon />,
 	},
 	{
-		href: "#",
+		href: "https://www.youtube.com/channel/UCF53MdN6UGioXxWwzfLfDLQ",
 		label: "YouTube",
 		icon: <YouTubeIcon />,
 	},
