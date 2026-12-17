@@ -11,6 +11,7 @@ import {
 import type { ReactNode } from "react";
 import { DeviceDialog } from "../components/landing";
 import { getStaticPageOgImage } from "../lib/og-image";
+import { Link } from "fumapress/client";
 import { getReleaseLinks, type ReleaseLinks } from "../lib/releases";
 
 export function getConfig() {
@@ -56,21 +57,10 @@ const STATUS: Record<
 	},
 };
 
-// Platform cards are derived from the latest published releases on the
-// public downloads repo (fetched at build time). Whenever an artifact for a
-// platform exists, its card flips to "Available" with a real download
-// link; platforms without an artifact keep their progress state. See
-// src/lib/releases.ts — new releases rebuild the site automatically.
+
 function buildItems(desktop: ReleaseLinks, mobile: ReleaseLinks): Item[] {
 	return [
-		// Re-enable when the web app is live (and add Globe back to the lucide import):
-		// {
-		// 	icon: <Globe className="size-6" />,
-		// 	title: "Web app",
-		// 	desc: "Runs in the browser with a local library. No install, no account.",
-		// 	status: "available",
-		// 	links: [{ label: "Open", href: "#" }],
-		// },
+
 		{
 			icon: <Monitor className="size-6" />,
 			title: "Windows",
@@ -394,6 +384,28 @@ export default async function Downloads() {
 						<p className="text-muted-foreground border-border/60 mt-8 border-t pt-5 text-xs">
 							FReader is actively developed. Check the platform cards above for
 							current download availability.
+						</p>
+					</div>
+				</section>
+
+				{/* How updates work */} 
+				<section className="mx-auto max-w-5xl pb-24">
+					<div className="border-border bg-card/60 rounded-3xl border p-6 sm:p-8">
+						
+						<p className="text-muted-foreground mt-2 text-sm">
+							Desktop checks for updates automatically and installs them in
+							the app. Mobile installs most updates over the air; if a release
+							needs a new app installation, you're guided to the downloads page.
+						</p>
+						<p className="mt-4 text-sm">
+							Read more on the{" "}
+							<Link
+								href="/docs/updates"
+								className="text-primary hover:underline"
+							>
+								updates page
+							</Link>
+							.
 						</p>
 					</div>
 				</section>

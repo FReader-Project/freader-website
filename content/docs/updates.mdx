@@ -1,0 +1,31 @@
+---
+title: Updates
+description: How FReader checks for and installs updates on desktop and mobile.
+---
+
+FReader keeps itself up to date differently depending on the platform:
+
+- **Desktop (Windows, macOS, Linux)** : the Tauri app checks for updates automatically and prompts you when a new version is available.
+- **Mobile (Android)** : most updates install directly inside the app. If a release needs a new app installation, you're guided to the downloads page.
+
+## Desktop updates
+
+The desktop app checks the configured update manifest on startup and when you open **Settings → Updates**. If a newer version is found, it downloads and installs the update automatically. On Windows the app may close briefly to run the installer; on macOS and Linux you restart FReader to use the new version.
+
+Updates are signed so only official releases can be installed. If you're running a preview build, updates may not be available until a stable release is published.
+
+## Mobile updates
+
+Most updates are **over-the-air (OTA)** updates: they install directly in FReader without touching the Play Store(when available) or sideloading. Your library, settings, and downloads stay on your device.
+
+When you open **Settings → Updates** and tap **Check for updates**, FReader does two things:
+
+1. Checks for an OTA update. If one is available, it downloads and restarts the app automatically.
+2. Checks the public releases page for a newer APK. If the latest release needs a new app installation (for example, because it adds native code), FReader shows a dialog with a link to the downloads page instead of trying to install it in-app.
+
+OTA updates only apply to binaries with the same runtime version. If you're on an older build, you may need to install the latest APK first.
+
+## Get current builds
+
+Official releases are published to the
+[FReader downloads repository](https://github.com/FReader-Project/freader-downloads/releases). Each release includes installers for desktop platforms and the Android APK.
