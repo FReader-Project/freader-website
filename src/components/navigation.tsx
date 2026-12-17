@@ -249,7 +249,7 @@ function BuiltBy() {
 				<div className="border-t px-4 py-3">
 					<div className="text-muted-foreground mb-1 flex items-center justify-between text-[11px] font-medium tracking-wider uppercase">
 						<span>Also shipped</span>
-						<span>{maker.projects.length}</span>
+						{/* <span>{maker.projects.length}</span> */}
 					</div>
 					<ul>
 						{maker.projects.map((p) => (

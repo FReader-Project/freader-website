@@ -142,7 +142,7 @@ export function FeatureDialog({ feature }: { feature: Feature }) {
 				transition={{ type: "spring", bounce: 0.05, duration: 0.3 }}
 			>
 				<MorphingDialogTrigger
-					style={{ borderRadius: "20px" }}
+					style={{ borderRadius: "5px" }}
 					className="flex w-full flex-col overflow-hidden bg-card text-left transition-colors hover:bg-card/80"
 				>
 				<DialogMedia
@@ -150,7 +150,7 @@ export function FeatureDialog({ feature }: { feature: Feature }) {
 	poster={feature.poster}
 	alt={feature.title}
 	fit={feature.fit ?? "contain"}
-				className="aspect-[18/8]"
+				className="aspect-[17.5/9.5]"
 />
 					<div className="p-6">
 						<MorphingDialogTitle className="font-semibold text-lg">
@@ -172,7 +172,7 @@ export function FeatureDialog({ feature }: { feature: Feature }) {
 							poster={feature.poster}
 							alt={feature.title}
 							fit={feature.fit ?? "contain"}
-							className="aspect-[17/8]"
+							className="aspect-[17/9]"
 						/>
 						<div className="p-6 sm:p-8">
 							<MorphingDialogTitle className="font-semibold text-2xl">

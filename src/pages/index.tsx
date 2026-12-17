@@ -148,7 +148,7 @@ export default function Home() {
 					</h1>
 					<p className="text-muted-foreground mx-auto mt-7 max-w-xl text-base text-pretty sm:text-lg">
 						Keep your own files in a library on your device. Read offline or
-						browse manga on MangaDex online—no account needed.
+						browse manga on MangaDex online, no account needed.
 					</p>
 					<div className="mt-10 flex flex-wrap items-center justify-center gap-3">
 						<Link
