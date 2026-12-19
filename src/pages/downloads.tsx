@@ -1,12 +1,8 @@
 import {
-	Apple,
 	BookOpen,
 	Download as DownloadIcon,
 	Headphones,
 	Images,
-	Monitor,
-	Smartphone,
-	Terminal,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { DeviceDialog } from "../components/landing";
@@ -62,7 +58,7 @@ function buildItems(desktop: ReleaseLinks, mobile: ReleaseLinks): Item[] {
 	return [
 
 		{
-			icon: <Monitor className="size-6" />,
+			icon:<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Microsoft</title><path d="M0 0v11.408h11.408V0zm12.594 0v11.408H24V0zM0 12.594V24h11.408V12.594zm12.594 0V24H24V12.594z"/></svg>,
 			title: "Windows",
 			desc: "Browse and read your collection in a full desktop app.",
 			status: desktop.windows ? "available" : "development",
@@ -194,7 +190,7 @@ export default async function Downloads() {
 					/>
 					<span className="border-primary/30 bg-primary/10 text-primary inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium">
 						<span className="bg-primary size-1.5 animate-pulse rounded-full" />
-						Actively developed
+						Under Active Development
 					</span>
 					<h1 className="mt-6 text-5xl font-semibold tracking-tight text-balance sm:text-6xl">
 						Download FReader
