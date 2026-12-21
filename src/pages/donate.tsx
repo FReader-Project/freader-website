@@ -6,12 +6,7 @@ const donationLinks = [
 	{
 		name: "Ko-fi",
 		href: "https://ko-fi.com/abdulkareemoj",
-		label: "Buy me a coffee",
-	},
-	{
-		name: "PayPal",
-		href: "https://paypal.me/abdulkareemoj",
-		label: "Donate via PayPal",
+		label: "Support on Ko-fi",
 	},
 ];
 
