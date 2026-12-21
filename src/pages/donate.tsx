@@ -9,14 +9,19 @@ const donationLinks = [
 		label: "Sponsor on GitHub",
 	},
 	{
-		name: "Ko-fi",
-		href: "https://ko-fi.com/abdulkareemoj",
-		label: "Buy me a coffee",
-	},
-	{
 		name: "PayPal",
 		href: "https://paypal.me/abdulkareemoj",
 		label: "Donate via PayPal",
+	},
+	{
+		name: "Buy Me a Coffee",
+		href: "https://buymeacoffee.com/abdulkareemoj",
+		label: "Buy me a coffee",
+	},
+	{
+		name: "Patreon",
+		href: "https://patreon.com/abdulkareemoj",
+		label: "Become a patron",
 	},
 ];
 
