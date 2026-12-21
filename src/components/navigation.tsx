@@ -163,7 +163,7 @@ const socialLinks = [
 		icon: <FacebookIcon />,
 	},
 	{
-		href: "https://github.com/FReader-Project/freader-downloads",
+		href: "https://github.com/FReader-Project/",
 		label: "GitHub",
 		icon: <GitHubIcon />,
 	},

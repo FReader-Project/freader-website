@@ -2,6 +2,24 @@ import { ArrowUpRight, BookOpen, Bug, Code2, Heart, Sparkles } from "lucide-reac
 import { Link } from "fumapress/client";
 import { getStaticPageOgImage } from "../lib/og-image";
 
+const donationLinks = [
+	{
+		name: "GitHub Sponsors",
+		href: "https://github.com/sponsors/Abdulkareemoj",
+		label: "Sponsor on GitHub",
+	},
+	{
+		name: "Ko-fi",
+		href: "https://ko-fi.com/abdulkareemoj",
+		label: "Buy me a coffee",
+	},
+	{
+		name: "PayPal",
+		href: "https://paypal.me/abdulkareemoj",
+		label: "Donate via PayPal",
+	},
+];
+
 export function getConfig() {
 	return { data: { ogImage: getStaticPageOgImage("donate") } };
 }
@@ -71,18 +89,25 @@ export default function Donate() {
 									Want to chip in financially?
 								</h2>
 								<p className="mt-2 max-w-xl text-muted-foreground text-sm leading-6">
-									Donation options are being set up. The links will be added here as
-									soon as they’re ready. Contributions will go toward ongoing
-									development and project costs.
+									Contributions go toward ongoing development and project costs.
+									FReader remains free to use — support is completely optional.
 								</p>
 							</div>
-							<div className="flex items-center gap-2 rounded-xl border border-border bg-background px-4 py-3 text-muted-foreground text-sm">
-								<Heart className="size-4 text-primary" />
-								<span>Coming soon</span>
+							<div className="flex flex-col gap-3">
+								{donationLinks.map((link) => (
+									<Link
+										key={link.name}
+										href={link.href}
+										target="_blank"
+										rel="noreferrer"
+										className="flex items-center gap-3 rounded-xl border border-border bg-background px-4 py-3 text-sm hover:bg-primary/5 hover:text-primary transition-colors"
+									>
+										<Heart className="size-4 text-primary shrink-0" />
+										<span>{link.label}</span>
+										<ArrowUpRight className="size-4 text-primary shrink-0" />
+									</Link>
+								))}
 							</div>
-						</div>
-						<div className="border-border border-t bg-muted/30 px-6 py-4 text-muted-foreground text-xs leading-5 sm:px-9">
-							Support is completely optional. FReader remains free to use.
 						</div>
 					</div>
 				</section>
