@@ -5,7 +5,7 @@ import { getStaticPageOgImage } from "../lib/og-image";
 const donationLinks = [
 	{
 		name: "Ko-fi",
-		href: "https://ko-fi.com/abdulkareemoj",
+		href: "https://ko-fi.com/freader",
 		label: "Support on Ko-fi",
 	},
 ];
@@ -19,14 +19,14 @@ const waysToHelp = [
 		icon: <Bug className="size-5" />,
 		title: "Report a bug",
 		description:"A clear report with steps to reproduce helps track down rough edges quickly.",
-		href: "https://github.com/Abdulkareemoj/freader/issues",
+		href: "https://github.com/Freader-Project/freader-downloads/issues/new/choose",
 		label: "Open an issue",
 	},
 	{
 		icon: <Code2 className="size-5" />,
 		title: "Contribute code",
 		description:"Help build readers, improve accessibility, or make the app work better across devices.",
-		href: "https://github.com/Abdulkareemoj/freader",
+		href: "https://github.com/Freader-Project",
 		label: "View the project",
 	},
 	{

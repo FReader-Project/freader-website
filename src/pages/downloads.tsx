@@ -4,6 +4,7 @@ import {
 	Headphones,
 	Images,
 } from "lucide-react";
+import { CodeBlock, Pre } from "fumadocs-ui/components/codeblock";
 import type { ReactNode } from "react";
 import { DeviceDialog } from "../components/landing";
 import { getStaticPageOgImage } from "../lib/og-image";
@@ -131,6 +132,80 @@ const formatGroups = [
 ];
 
 const chips = ["Free", "No account needed", "Your library stays on your device"];
+
+function Command({ children }: { children: string }) {
+	return (
+		<CodeBlock className="my-0 min-w-0">
+			<Pre className="px-4">
+				<code>{children}</code>
+			</Pre>
+		</CodeBlock>
+	);
+}
+
+function InstallSteps() {
+	return (
+		<section id="install" className="mx-auto max-w-5xl scroll-mt-24 pb-24">
+			<h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+				Install FReader
+			</h2>
+			<p className="text-muted-foreground mt-2 text-sm">
+				Only use these steps on files from this page or our GitHub releases.
+			</p>
+
+			<div className="border-border bg-card/60 divide-border/60 mt-8 divide-y rounded-3xl border px-6 sm:px-8 [&_strong]:text-foreground [&_strong]:font-medium">
+				<div className="text-muted-foreground flex flex-col gap-3 py-6 text-sm leading-relaxed sm:py-8">
+					<h3 className="text-foreground text-lg font-semibold">Windows</h3>
+					<p>
+						A setup program or an MSI package, for x64 (Intel and AMD) PCs. Run
+						either one and follow the prompts. There is no Windows on ARM build.
+					</p>
+					<p>
+						The builds are not code-signed yet, so SmartScreen may stop the
+						installer. Click <strong>More info</strong>, then{" "}
+						<strong>Run anyway</strong>. Where Smart App Control is on, Windows
+						can refuse unsigned programs outright, with no option to continue.
+					</p>
+				</div>
+
+				<div className="text-muted-foreground flex flex-col gap-3 py-6 text-sm leading-relaxed sm:py-8">
+					<h3 className="text-foreground text-lg font-semibold">macOS</h3>
+					<p>
+						A disk image for Apple Silicon and another for Intel. Open it and
+						drag FReader to <strong>Applications</strong>.
+					</p>
+					<p>
+						The builds are not signed or notarized yet, so macOS may say the app
+						is damaged or cannot be opened. Clear the quarantine flag once per
+						install, in Terminal:
+					</p>
+					<Command>
+						xattr -dr com.apple.quarantine /Applications/FReader.app
+					</Command>
+				</div>
+
+				<div className="text-muted-foreground flex flex-col gap-3 py-6 text-sm leading-relaxed sm:py-8">
+					<h3 className="text-foreground text-lg font-semibold">Linux</h3>
+					<p>
+						AppImage, .deb, and .rpm, for x86_64. There is no ARM64 build.
+					</p>
+					<p>
+						<strong>AppImage:</strong> mark it executable first, then run it.
+					</p>
+					<Command>chmod +x FReader_*.AppImage</Command>
+					<p>
+						<strong>Debian and Ubuntu:</strong>
+					</p>
+					<Command>sudo apt install ./FReader_*.deb</Command>
+					<p>
+						<strong>Fedora:</strong>
+					</p>
+					<Command>sudo dnf install ./FReader-*.rpm</Command>
+				</div>
+			</div>
+		</section>
+	);
+}
 
 function StatusBadge({ status }: { status: Status }) {
 	const s = STATUS[status];
@@ -275,7 +350,12 @@ export default async function Downloads() {
 						</h2>
 						<p className="text-muted-foreground mt-2 text-sm">
 							Availability is shown for each platform. Download buttons link to
-							official GitHub releases.
+							official GitHub releases. Desktop builds aren't signed yet, so check
+							the{" "}
+							<a href="#install" className="text-primary underline">
+								install steps
+							</a>{" "}
+							first.
 						</p>
 					</div>
 
@@ -338,6 +418,8 @@ export default async function Downloads() {
 					</div>
 				</section>
 
+				<InstallSteps />
+
 				{/* Formats */}
 				<section className="mx-auto max-w-5xl pb-24">
 					<div className="border-border bg-card/60 rounded-3xl border p-6 sm:p-8">
@@ -389,9 +471,10 @@ export default async function Downloads() {
 					<div className="border-border bg-card/60 rounded-3xl border p-6 sm:p-8">
 						
 						<p className="text-muted-foreground mt-2 text-sm">
-							Desktop checks for updates automatically and installs them in
-							the app. Mobile installs most updates over the air; if a release
-							needs a new app installation, you're guided to the downloads page.
+							On desktop, check for updates in Settings, then download and run
+							the new installer. Mobile installs most updates over the air; if a
+							release needs a new app installation, you're guided to the
+							downloads page.
 						</p>
 						<p className="mt-4 text-sm">
 							Read more on the{" "}

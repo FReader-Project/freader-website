@@ -1,4 +1,4 @@
 {
 	"title": "Getting started",
-	"pages": ["quick-tour", "importing", "your-library"]
+	"pages": ["installing", "quick-tour", "importing", "your-library"]
 }

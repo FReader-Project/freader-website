@@ -1,18 +1,22 @@
 ---
 title: Updates
-description: How FReader checks for and installs updates on desktop and mobile.
+description: How to check for and install FReader updates on desktop and mobile.
 ---
 
 FReader keeps itself up to date differently depending on the platform:
 
-- **Desktop (Windows, macOS, Linux)** : the Tauri app checks for updates automatically and prompts you when a new version is available.
+- **Desktop (Windows, macOS, Linux)** : you check for updates from Settings, then download and run the new installer yourself.
 - **Mobile (Android)** : most updates install directly inside the app. If a release needs a new app installation, you're guided to the downloads page.
 
 ## Desktop updates
 
-The desktop app checks the configured update manifest on startup and when you open **Settings → Updates**. If a newer version is found, it downloads and installs the update automatically. On Windows the app may close briefly to run the installer; on macOS and Linux you restart FReader to use the new version.
+Open **Settings → Updates** and click **Check for updates**. If a newer version is out, FReader links you to the [downloads page](/downloads). Download the new version and install it the same way as the first time.
 
-Updates are signed so only official releases can be installed. If you're running a preview build, updates may not be available until a stable release is published.
+The installers are not signed yet, so you may see the same security warnings again. [Installing FReader](/docs/getting-started/installing) covers what to do.
+
+<Callout type="warn" title="On version 0.2.0?">
+The update check doesn't work in 0.2.0. Look for new versions on the [downloads page](/downloads) instead.
+</Callout>
 
 ## Mobile updates
 

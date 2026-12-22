@@ -1,0 +1,52 @@
+---
+title: Installing FReader
+description: Install FReader on Windows, macOS, or Linux, and get past the first-launch security warnings.
+---
+
+Get FReader from the [downloads page](/downloads) or the
+[official releases](https://github.com/FReader-Project/freader-downloads/releases).
+The steps below skip a security check, so only use them on files from those two
+places.
+
+## Windows
+
+A setup program or an MSI package, for x64 (Intel and AMD) PCs. Run either one and
+follow the prompts. There is no Windows on ARM build.
+
+The builds are not code-signed yet, so SmartScreen may stop the installer. Click
+**More info**, then **Run anyway**. Where Smart App Control is on, Windows can
+refuse unsigned programs outright, with no option to continue.
+
+## macOS
+
+A disk image for Apple Silicon and another for Intel. Open it and drag FReader to
+**Applications**.
+
+The builds are not signed or notarized yet, so macOS may say the app is damaged or
+cannot be opened. Clear the quarantine flag once per install, in Terminal:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/FReader.app
+```
+
+## Linux
+
+AppImage, `.deb`, and `.rpm`, for x86_64. There is no ARM64 build.
+
+- **AppImage:** mark it executable first, then run it.
+
+  ```bash
+  chmod +x FReader_*.AppImage
+  ```
+
+- **Debian and Ubuntu:**
+
+  ```bash
+  sudo apt install ./FReader_*.deb
+  ```
+
+- **Fedora:**
+
+  ```bash
+  sudo dnf install ./FReader-*.rpm
+  ```
