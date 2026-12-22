@@ -69,8 +69,8 @@ export default function PrivacyPolicy() {
 						IP address, browser details, and request time, in its server logs. How long
 						those logs are kept depends on the provider and its settings. FReader does
 						not currently have an analytics or crash-reporting collection service
-						connected. The analytics and crash-report controls shown in some app
-						settings are placeholders and do not enable data collection.
+						connected. Some app versions show analytics and crash-report controls in
+						settings. Those controls are placeholders and do not enable data collection.
 					</p>
 				</LegalSection>
 
