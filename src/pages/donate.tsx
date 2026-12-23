@@ -72,15 +72,13 @@ export default function Donate() {
 					<div className="mt-12 overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
 						<div className="grid gap-8 p-6 sm:p-9 md:grid-cols-[1fr_auto] md:items-center md:p-10">
 							<div>
-								<div className="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
-									<Sparkles className="size-5" />
-								</div>
+								
 								<h2 className="mt-5 font-semibold text-2xl tracking-tight">
 									Want to chip in financially?
 								</h2>
 								<p className="mt-2 max-w-xl text-muted-foreground text-sm leading-6">
 									Contributions go toward ongoing development and project costs.
-									FReader remains free to use — support is completely optional.
+									FReader remains free to use.
 								</p>
 							</div>
 							<div className="flex flex-col gap-3">
