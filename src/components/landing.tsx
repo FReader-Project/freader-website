@@ -143,7 +143,7 @@ export function FeatureDialog({ feature }: { feature: Feature }) {
 			>
 				<MorphingDialogTrigger
 					style={{ borderRadius: "5px" }}
-					className="flex w-full flex-col overflow-hidden bg-card text-left transition-colors hover:bg-card/80"
+					className="flex h-full w-full flex-col overflow-hidden bg-card text-left transition-colors hover:bg-card/80"
 				>
 				<DialogMedia
 	src={feature.media}
@@ -165,14 +165,14 @@ export function FeatureDialog({ feature }: { feature: Feature }) {
 				<MorphingDialogContainer>
 					<MorphingDialogContent
 						style={{ borderRadius: "6px" }}
-						className="pointer-events-auto relative flex h-auto w-full max-w-2xl flex-col overflow-hidden bg-card"
+						className="pointer-events-auto relative flex h-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-2xl flex-col overflow-y-auto bg-card"
 					>
 						<DialogMedia
 							src={feature.media}
 							poster={feature.poster}
 							alt={feature.title}
 							fit={feature.fit ?? "contain"}
-							className="aspect-[17/9]"
+							className="aspect-[17/9] shrink-0"
 						/>
 						<div className="p-6 sm:p-8">
 							<MorphingDialogTitle className="font-semibold text-2xl">
@@ -232,16 +232,12 @@ export function PhoneFrame({
 	className?: string;
 }) {
 	return (
-		<div
-			className={cn(
-				"relative rounded-[1.1rem] border border-white/15 bg-black p-1 shadow-2xl shadow-black/70 sm:rounded-[1.75rem] sm:p-1.5 md:rounded-[2.25rem] md:p-2",
-				className,
-			)}
-		>
-			{/* camera pill scales with the phone */}
-			<div className="absolute top-2 left-1/2 z-10 h-1 w-1/4 -translate-x-1/2 rounded-full bg-black sm:top-3 sm:h-2.5 md:top-4 md:h-4" />
-			<div className="overflow-hidden rounded-[0.8rem] sm:rounded-[1.4rem] md:rounded-[1.75rem]">
-				{children}
+		// cqw = 1% of the phone's own width, so it keeps its shape at any size
+		<div className={cn("@container", className)}>
+			<div className="relative rounded-[17cqw] border border-white/15 bg-black p-[4cqw] shadow-2xl shadow-black/70">
+				{/* camera pill */}
+				<div className="absolute top-[7.5cqw] left-1/2 z-10 h-[6cqw] w-1/4 -translate-x-1/2 rounded-full bg-black" />
+				<div className="overflow-hidden rounded-[13cqw]">{children}</div>
 			</div>
 		</div>
 	);
@@ -257,6 +253,7 @@ export function DeviceDialog({
 	title,
 	description,
 	className,
+	mediaClassName,
 }: {
 	device: Device;
 	src: string;
@@ -265,6 +262,8 @@ export function DeviceDialog({
 	title: string;
 	description: string;
 	className?: string;
+	/** For videos, pass their aspect ratio so the frame holds its shape while they load. */
+	mediaClassName?: string;
 }) {
 	const Frame = device === "phone" ? PhoneFrame : LaptopFrame;
 	const radius = device === "phone" ? "2rem" : "1rem";
@@ -279,7 +278,7 @@ export function DeviceDialog({
 				className={cn("block cursor-zoom-in text-left", className)}
 			>
 				<Frame className="w-full">
-					<DialogMedia src={src} poster={poster} alt={alt} />
+					<DialogMedia src={src} poster={poster} alt={alt} className={mediaClassName} />
 				</Frame>
 			</MorphingDialogTrigger>
 
@@ -290,11 +289,11 @@ export function DeviceDialog({
 						"pointer-events-auto relative flex flex-col items-center",
 						device === "phone"
 							? "w-[min(18rem,32vh)]"
-							: "w-[min(64rem,94vw,calc((100vh-14rem)*1.6))]",
+							: "w-[min(64rem,94vw,calc((100vh-10rem)*1.6))]",
 					)}
 				>
 					<Frame className="w-full">
-						<DialogMedia src={src} poster={poster} alt={alt} />
+						<DialogMedia src={src} poster={poster} alt={alt} className={mediaClassName} />
 					</Frame>
 					<div className="mt-6 px-4 text-center">
 						<MorphingDialogTitle className="text-lg font-semibold text-white sm:text-xl">

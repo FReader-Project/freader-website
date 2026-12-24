@@ -3,10 +3,20 @@ import { Link } from "fumapress/client";
 import { getStaticPageOgImage } from "../lib/og-image";
 
 const donationLinks = [
+	// {
+	// 	name: "GitHub Sponsors",
+	// 	href: "https://github.com/sponsors/freader",
+	// 	label: "Sponsor on GitHub",
+	// },
 	{
 		name: "Ko-fi",
 		href: "https://ko-fi.com/freader",
 		label: "Support on Ko-fi",
+	},
+	{
+		name: "Myhappr",
+		href: "https://myhappr.com/wiztek/freader",
+		label: "Support on Myhappr",
 	},
 ];
 
@@ -83,7 +93,7 @@ export default function Donate() {
 							</div>
 							<div className="flex flex-col gap-3">
 								{donationLinks.map((link) => (
-									<Link
+									<a
 										key={link.name}
 										href={link.href}
 										target="_blank"
@@ -93,7 +103,7 @@ export default function Donate() {
 										<Heart className="size-4 text-primary shrink-0" />
 										<span>{link.label}</span>
 										<ArrowUpRight className="size-4 text-primary shrink-0" />
-									</Link>
+									</a>
 								))}
 							</div>
 						</div>
@@ -127,7 +137,7 @@ export default function Donate() {
 									href={way.href}
 									target={way.href.startsWith("http") ? "_blank" : undefined}
 									rel={way.href.startsWith("http") ? "noreferrer" : undefined}
-									className="mt-5 inline-flex w-fit items-center gap-1 font-medium text-sm hover:text-primary"
+									className="mt-3 inline-flex w-fit items-center gap-1 py-2 font-medium text-sm hover:text-primary"
 								>
 									{way.label}
 									<ArrowUpRight className="size-4" />

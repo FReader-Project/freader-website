@@ -136,12 +136,33 @@ const chips = ["Free", "No account needed", "Your library stays on your device"]
 function Command({ children }: { children: string }) {
 	return (
 		<CodeBlock className="my-0 min-w-0">
-			<Pre className="px-4">
+			<Pre className="w-full pr-12 pl-4 wrap-anywhere whitespace-pre-wrap">
 				<code>{children}</code>
 			</Pre>
 		</CodeBlock>
 	);
 }
+
+const edgeSteps = [
+	{
+		image: "/media/install-edge-1.png",
+		alt: "Edge's download warning, with the arrow beside the Delete button circled",
+		text: (
+			<>
+				Click the small arrow beside <strong>Delete</strong>.
+			</>
+		),
+	},
+	{
+		image: "/media/install-edge-2.png",
+		alt: "The same warning with the menu open and Keep anyway circled",
+		text: (
+			<>
+				Choose <strong>Keep anyway</strong>, then open the file.
+			</>
+		),
+	},
+];
 
 function InstallSteps() {
 	return (
@@ -161,10 +182,47 @@ function InstallSteps() {
 						either one and follow the prompts. There is no Windows on ARM build.
 					</p>
 					<p>
-						The builds are not code-signed yet, so SmartScreen may stop the
-						installer. Click <strong>More info</strong>, then{" "}
-						<strong>Run anyway</strong>. Where Smart App Control is on, Windows
-						can refuse unsigned programs outright, with no option to continue.
+						The builds are not code-signed yet, so your browser or Windows may
+						warn you about the installer. What you see depends on your browser,
+						and some show nothing at all.
+					</p>
+
+					<h4 className="text-foreground mt-3 font-medium">
+						If Microsoft Edge warns you about the download
+					</h4>
+					<p>
+						If the warning is only a line in the downloads list, open its{" "}
+						<strong>…</strong> menu and choose <strong>Keep</strong> first.
+					</p>
+					<ol className="grid max-w-2xl gap-6 sm:grid-cols-2">
+						{edgeSteps.map((step, i) => (
+							<li key={step.image} className="flex flex-col gap-3">
+								<p className="flex gap-2.5">
+									<span className="bg-primary text-primary-foreground flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold">
+										{i + 1}
+									</span>
+									<span>{step.text}</span>
+								</p>
+								<img
+									src={step.image}
+									alt={step.alt}
+									width={716}
+									height={896}
+									loading="lazy"
+									className="border-border mt-auto h-auto w-full max-w-[358px] rounded-xl border"
+								/>
+							</li>
+						))}
+					</ol>
+
+					<h4 className="text-foreground mt-3 font-medium">
+						If Windows stops the installer
+					</h4>
+					<p>
+						On the blue SmartScreen window, click <strong>More info</strong>,
+						then <strong>Run anyway</strong>. Where Smart App Control is on,
+						Windows can refuse unsigned programs outright, with no option to
+						continue.
 					</p>
 				</div>
 
@@ -389,16 +447,16 @@ export default async function Downloads() {
 														Latest: {it.version}
 													</p>
 												)}
-												<div className="flex gap-2">
+												<div className="flex flex-wrap gap-2">
 													{it.links.map((link) => (
 														<a
 															key={link.href}
 															href={link.href}
 															target="_blank"
 															rel="noreferrer"
-															className={`bg-primary text-primary-foreground inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium hover:opacity-90 ${
+															className={`bg-primary text-primary-foreground inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium whitespace-nowrap hover:opacity-90 ${
 																it.links && it.links.length > 1
-																	? "flex-1"
+																	? "grow"
 																	: "w-full"
 															}`}
 														>
@@ -427,7 +485,7 @@ export default async function Downloads() {
 							Formats supported today
 						</h2>
 						<p className="text-muted-foreground mt-2 text-sm">
-							Open supported files directly—no conversion needed. CBZ is
+							Open supported files directly, no conversion needed. CBZ is
 							supported for comic archives; CBR isn't supported yet.
 						</p>
 

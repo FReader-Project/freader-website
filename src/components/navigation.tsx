@@ -28,7 +28,15 @@ export function SiteHeader() {
 	const scrolled = useScroll(10);
 	const [open, setOpen] = React.useState(false);
 
-	
+	// Turning a phone sideways can cross into the desktop header, which has no
+	// button to close the menu.
+	useEffect(() => {
+		const desktop = window.matchMedia("(min-width: 48rem)");
+		const close = () => setOpen(false);
+		desktop.addEventListener("change", close);
+		return () => desktop.removeEventListener("change", close);
+	}, []);
+
 	return (
 		<header
 			className={cn(
@@ -95,13 +103,16 @@ export function SiteHeader() {
 					</Button>
 					{open && (
 						<Portal className="top-14" id="mobile-menu">
-							<PortalBackdrop />
+							<PortalBackdrop className="supports-backdrop-filter:bg-background/85" />
 							<div
 								className={cn(
 									"data-[slot=open]:zoom-in-97 ease-out data-[slot=open]:animate-in",
-									"size-full p-4",
+									"size-full overflow-y-auto p-4",
 								)}
 								data-slot={open ? "open" : "closed"}
+								onClick={(e) => {
+									if ((e.target as Element).closest("a")) setOpen(false);
+								}}
 							>
 								<div className="grid gap-y-2">
 									{navLinks.map((link) => (
@@ -292,9 +303,9 @@ export function SiteFooter() {
 	const { resolvedTheme, setTheme } = useTheme();
 
 	return (
-		<footer className="px-12 py-4">
+		<footer className="px-6 py-4 sm:px-12">
 			<div className="flex flex-col gap-6 py-6">
-				<div className="flex items-center justify-between">
+				<div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
 					<div className="flex items-center gap-2">
 						<Image
 							src="/media/logo-256.png"
@@ -332,7 +343,7 @@ export function SiteFooter() {
 				
 			</div>
 
-			<div className="text-muted-foreground flex items-center justify-between gap-4 border-t py-4 text-sm">
+			<div className="text-muted-foreground flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t py-4 text-sm">
 				<p>&copy; {new Date().getFullYear()} FReader</p>
 				<nav aria-label="Legal">
 					<ul className="flex gap-4">

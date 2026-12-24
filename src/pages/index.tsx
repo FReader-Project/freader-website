@@ -24,9 +24,9 @@ export function getConfig() {
 const DEVICES = {
 	desktop: {
 		label: "Desktop · Windows, macOS, Linux",
-		title: "Browse MangaDex",
+		title: "Everything in one library",
 		description:
-			"Discover series and read chapters online. MangaDex titles stay separate from your local library.",
+			"Open comics, ebooks and PDFs from the same shelf, and set the pages up the way you like to read.",
 	},
 	mobile: {
 		label: "Android available · iOS planned",
@@ -195,8 +195,10 @@ export default function Home() {
 
 	<DeviceDialog
 		device="laptop"
-		src="/media/app-mangadex-desktop.png"
-		alt="FReader's desktop MangaDex browse page with a grid of manga covers"
+		src="/media/app-demo-desktop.mp4"
+		poster="/media/app-demo-desktop-poster.jpg"
+		mediaClassName="aspect-[1920/1032]"
+		alt="FReader on desktop: opening a comic, an ebook and a PDF from the library"
 		title={DEVICES.desktop.title}
 		description={DEVICES.desktop.description}
 		className="w-full"
@@ -204,11 +206,13 @@ export default function Home() {
 
 	<DeviceDialog
 		device="phone"
-		src="/media/app-home-mobile.png"
-		alt="FReader's mobile home screen with a featured book, continue-reading shelf and collections"
+		src="/media/app-demo-mobile.mp4"
+		poster="/media/app-demo-mobile-poster.jpg"
+		mediaClassName="aspect-[720/1426]"
+		alt="FReader on Android: reading a comic, an ebook and a PDF"
 		title={DEVICES.mobile.title}
 		description={DEVICES.mobile.description}
-		className="absolute right-0 -bottom-2 w-[28%] sm:-right-4 sm:bottom-0 sm:w-[22%] lg:-right-10 lg:w-[20%]"
+		className="absolute right-0 -bottom-2 w-[28%] sm:-right-4 sm:bottom-0 sm:w-[22%] lg:w-[20%] xl:-right-10"
 	/>
 </div>
 
@@ -228,7 +232,21 @@ export default function Home() {
 					
 					<p className="text-muted-foreground mt-4 text-center text-xs">
 						Interface previews show sample data; screens and availability may
-						change during development.
+						change during development. Comic shown:{" "}
+						<a
+							href="https://www.peppercarrot.com"
+							className="underline underline-offset-2"
+						>
+							Pepper&amp;Carrot
+						</a>{" "}
+						by David Revoy,{" "}
+						<a
+							href="https://creativecommons.org/licenses/by/4.0/"
+							className="underline underline-offset-2"
+						>
+							CC BY 4.0
+						</a>
+						.
 					</p>
 				</section>
 
