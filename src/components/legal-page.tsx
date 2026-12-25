@@ -1,14 +1,14 @@
 import type { ReactNode } from "react";
 
-const effectiveDate = "12 November 2026";
-
 export function LegalPage({
 	title,
 	introduction,
+	effectiveDate = "12 November 2026",
 	children,
 }: {
 	title: string;
 	introduction: string;
+	effectiveDate?: string;
 	children: ReactNode;
 }) {
 	return (

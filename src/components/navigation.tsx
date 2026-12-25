@@ -22,6 +22,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
   	{ label: "Features", href: "/#features" },
   	{ label: "Download", href: "/downloads" },
   	{ label: "Docs", href: "/docs" },
+  	{ label: "Changelog", href: "/changelog" },
 	{ label: "Donate", href: "/donate" }
   ];
 export function SiteHeader() {

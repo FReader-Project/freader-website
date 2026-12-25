@@ -46,6 +46,13 @@ const staticPageCards = {
 		screenshot: "library",
 		tagline: "Desktop & Android",
 	},
+	changelog: {
+		title: "Changelog",
+		description:
+			"What's new in each release of FReader for desktop and Android.",
+		screenshot: "library",
+		tagline: "Desktop & Android",
+	},
 	donate: {
 		title: "Support FReader",
 		description:
@@ -131,7 +138,7 @@ function createOgCard({
 							textTransform: "uppercase",
 						}}
 					>
-						Open Source · Private Reader
+						Private E-Book Reader
 					</div>
 					<div
 						style={{

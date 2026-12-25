@@ -21,6 +21,7 @@ export default function PrivacyPolicy() {
 
 			<LegalPage
 				title="Privacy Policy"
+				effectiveDate="25 December 2026"
 				introduction="FReader is designed to keep your reading library on your device. This page explains what the apps store locally, what is sent when you choose online features, and what happens when you visit this website."
 			>
 				<LegalSection title="The FReader apps">
@@ -46,6 +47,12 @@ export default function PrivacyPolicy() {
 						network provider may also receive technical connection information such as
 						your IP address. Sources such as MangaDex, Project Gutenberg, AniList, and
 						MangaUpdates operate independently and have their own privacy practices.
+					</p>
+					<p>
+						From version 0.2.5, the desktop app contacts GitHub each time it opens to
+						see whether a newer version is available, and downloads updates from
+						GitHub when you choose to install them. GitHub may receive technical
+						connection information such as your IP address.
 					</p>
 					<p>
 						The desktop app has optional Discord Rich Presence. It is off by default.

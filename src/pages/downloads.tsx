@@ -529,8 +529,9 @@ export default async function Downloads() {
 					<div className="border-border bg-card/60 rounded-3xl border p-6 sm:p-8">
 						
 						<p className="text-muted-foreground mt-2 text-sm">
-							On desktop, check for updates in Settings, then download and run
-							the new installer. Mobile installs most updates over the air; if a
+							From version 0.2.5, the desktop app tells you when a new version
+							is out and installs it for you. On older versions, download the
+							new installer here once. Mobile installs most updates over the air; if a
 							release needs a new app installation, you're guided to the
 							downloads page.
 						</p>

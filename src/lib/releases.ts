@@ -9,7 +9,7 @@
 // outage or rate limit can break the links, but never the build.
 
 const RELEASES_API =
-	"https://api.github.com/repos/FReader-Project/freader-downloads/releases?per_page=30";
+	"https://api.github.com/repos/FReader-Project/freader-downloads/releases?per_page=100";
 
 export type ReleaseLinks = {
 	/** Tag of the latest release, e.g. "desktop-v0.1.0" (null = none found). */
@@ -66,6 +66,19 @@ async function fetchReleases(): Promise<GhRelease[] | null> {
 	});
 	if (!res.ok) return null;
 	return (await res.json()) as GhRelease[];
+}
+
+/** Published releases by tag. Empty when GitHub can't be reached. */
+export async function getPublishedReleases(): Promise<
+	Map<string, { url: string; publishedAt: string }>
+> {
+	const releases = await fetchReleases().catch(() => null);
+	return new Map(
+		(releases ?? []).map((r) => [
+			r.tag_name,
+			{ url: r.html_url, publishedAt: r.published_at },
+		]),
+	);
 }
 
 export async function getReleaseLinks(): Promise<{
