@@ -8,11 +8,11 @@ const donationLinks = [
 	// 	href: "https://github.com/sponsors/freader",
 	// 	label: "Sponsor on GitHub",
 	// },
-	// {
-	// 	name: "Ko-fi",
-	// 	href: "https://ko-fi.com/freader",
-	// 	label: "Support on Ko-fi",
-	// },
+	{
+		name: "Ko-fi",
+		href: "https://ko-fi.com/freader",
+		label: "Support on Ko-fi",
+	},
 	{
 		name: "Myhappr",
 		href: "https://myhappr.com/wiztek/freader",
