@@ -55,6 +55,19 @@ export default function PrivacyPolicy() {
 						connection information such as your IP address.
 					</p>
 					<p>
+						The Android app contacts Expo, the service that delivers updates inside
+						the app, when it starts and when you check for updates. That request
+						includes technical details such as the app version, your platform, and an
+						identifier Expo's update software creates for that installation. Checking
+						for updates also contacts GitHub to look for a newer app download.
+					</p>
+					<p>
+						The desktop app loads its interface fonts from Google Fonts when it opens.
+						Google may receive technical connection information such as your IP address.
+						FReader does not send your library or reading activity with any of these
+						requests.
+					</p>
+					<p>
 						The desktop app has optional Discord Rich Presence. It is off by default.
 						If you enable it, FReader sends the current book or audio title and reading
 						or playback status to the Discord app so Discord can show your activity.

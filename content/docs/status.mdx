@@ -11,14 +11,19 @@ here is aspirational.
 
 | Platform | State | Notes |
 | --- | --- | --- |
-| **Windows** | Preview build available | Tauri app with its own window controls, Ctrl K search, and opt-in Discord rich presence. |
-| **macOS** | Preview build available | Shares the same desktop app; testing is limited. |
-| **Linux** | Preview build available | Shares the same desktop app. |
+| **Windows** | Preview build available | Updates itself, Ctrl K search, media keys, and opt-in Discord rich presence. |
+| **macOS** | Preview build available | Same desktop app, with the standard Mac window buttons. Testing is limited. |
+| **Linux** | Preview build available | Same desktop app, for x86_64 only. Testing is limited. |
 | **Android** | Pre-release APK available | Background audio, lock-screen controls, native PDF rendering, and Storage Access Framework folder access are supported. |
 | **iOS** | Planned | Built from the same React Native app, but not started. Making iOS work will require a build environment with Xcode. |
 
 Get current builds from the
 [official FReader releases](https://github.com/FReader-Project/freader-downloads/releases).
+The [changelog](/changelog) lists what each version added and fixed.
+
+The builds are not signed by Microsoft or Apple yet, so you may see a warning the
+first time you install: [Installing FReader](/docs/getting-started/installing)
+covers what to do.
 
 ## Not built yet
 
@@ -27,3 +32,5 @@ Get current builds from the
   of your managed library folder if you import files.
 - **CBR.** RAR-based comics are not supported, no parser yet.
 - **Notes and highlights.** Bookmarks work; free-form annotations do not.
+- **PDF extras on desktop.** Zoom and password-protected files work on Android only,
+  and neither app has PDF bookmarks.

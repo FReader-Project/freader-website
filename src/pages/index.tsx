@@ -39,7 +39,7 @@ const features: Feature[] = [
 	{
 		title: "Ebooks & PDFs",
 		short: "EPUB, MOBI and PDF, with reading settings you can tune.",
-		long: "Read EPUB and MOBI with adjustable fonts, sizes, spacing and themes. Search inside a book and return to where you left off. PDFs have a dedicated viewer with zoom and reading progress.",
+		long: "Read EPUB and MOBI with adjustable fonts, sizes, spacing and themes. Search inside a book and return to where you left off. PDFs have a dedicated viewer that remembers your page.",
 		media: "/media/app-text-reader-desktop.png",
 	},
 	{

@@ -531,9 +531,8 @@ export default async function Downloads() {
 						<p className="text-muted-foreground mt-2 text-sm">
 							From version 0.2.5, the desktop app tells you when a new version
 							is out and installs it for you. On older versions, download the
-							new installer here once. Mobile installs most updates over the air; if a
-							release needs a new app installation, you're guided to the
-							downloads page.
+							new installer here once. On Android, check for updates in Settings,
+							then install the new APK over the one you have.
 						</p>
 						<p className="mt-4 text-sm">
 							Read more on the{" "}

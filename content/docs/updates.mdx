@@ -3,10 +3,12 @@ title: Updates
 description: How to check for and install FReader updates on desktop and mobile.
 ---
 
-FReader keeps itself up to date differently depending on the platform:
+How you update depends on the platform:
 
-- **Desktop (Windows, macOS, Linux)** : FReader tells you when a new version is out and installs it for you.
-- **Mobile (Android)** : most updates install directly inside the app. If a release needs a new app installation, you're guided to the downloads page.
+- **Desktop (Windows, macOS, Linux):** FReader tells you when a new version is out and installs it for you.
+- **Android:** check from Settings, then install the new APK over the one you have.
+
+Desktop and Android versions are released separately, so their version numbers can differ.
 
 ## Desktop updates
 
@@ -18,18 +20,17 @@ The [changelog](/changelog) lists what's new in each version. You can also check
 These versions can't update themselves. Install the latest version from the [downloads page](/downloads) once, and later updates happen inside the app. The installers are not signed by Microsoft or Apple yet, so you may see a security warning: [Installing FReader](/docs/getting-started/installing) covers what to do.
 </Callout>
 
-## Mobile updates
+## Android updates
 
-Most updates are **over-the-air (OTA)** updates: they install directly in FReader without touching the Play Store(when available) or sideloading. Your library, settings, and downloads stay on your device.
+1. Open **Settings → Updates** and tap **Check for updates**.
+2. If there is a new version, tap **Open downloads page** and download the APK.
+3. Open the APK and install it over FReader. Don't uninstall the old version first: that would delete your library.
 
-When you open **Settings → Updates** and tap **Check for updates**, FReader does two things:
+Your library, settings and reading progress stay on your device.
 
-1. Checks for an OTA update. If one is available, it downloads and restarts the app automatically.
-2. Checks the public releases page for a newer APK. If the latest release needs a new app installation (for example, because it adds native code), FReader shows a dialog with a link to the downloads page instead of trying to install it in-app.
-
-OTA updates only apply to binaries with the same runtime version. If you're on an older build, you may need to install the latest APK first.
+FReader can also install small fixes from inside the app, without a new APK. If one is available, the same page shows **Install update and restart**. New versions still arrive as an APK.
 
 ## Get current builds
 
 Official releases are published to the
-[FReader downloads repository](https://github.com/FReader-Project/freader-downloads/releases). Each release includes installers for desktop platforms and the Android APK.
+[FReader downloads repository](https://github.com/FReader-Project/freader-downloads/releases). Releases starting with `desktop-v` hold the Windows, macOS and Linux installers, and those starting with `mobile-v` hold the Android APK.
